@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Not From Here · Premium code</title>
+<link rel="icon" href="/nfh-icon-small.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a0f10;--panel:#111a1b;--line:#233536;--fg:#e3ecea;--dim:#8aa3a0;--cyan:#46e0d6;--red:#ff5a4e;--gold:#f2c14e;
+--display:"Bebas Neue",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,rgba(70,224,214,.08),transparent 60%),var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;padding:24px 16px}
+.card{width:100%;max-width:520px;border:1px solid var(--line);background:var(--panel);padding:28px 24px;position:relative;display:grid;gap:18px}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--cyan)}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}.meta b{color:var(--red);font-weight:600}
+.lang{display:inline-flex;gap:2px;border:1px solid var(--line);padding:2px}
+.lang button{font-family:var(--mono);font-size:12px;padding:4px 7px;background:transparent;color:var(--dim);border:0;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cyan);color:#04201e}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:64px;height:64px;border-radius:14px;border:1px solid var(--line)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,10vw,56px);line-height:.95;margin:0;letter-spacing:.02em}h1 .w{color:var(--gold)}
+p{margin:0;color:var(--dim)}
+.btn{font:600 17px var(--body);padding:14px 20px;border:0;background:var(--gold);color:#1a1200;cursor:pointer;width:100%;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.alt{background:transparent;color:var(--cyan);border:1px solid var(--cyan);text-align:center;text-decoration:none;display:block}
+.code{display:flex;border:1px dashed var(--gold);background:var(--bg)}
+.code output{flex:1;font:600 clamp(18px,5vw,24px) var(--mono);letter-spacing:.08em;padding:14px;word-break:break-all;color:#fff}
+.code button{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#1a1200;border:0;padding:0 16px;cursor:pointer}
+ol{margin:0;padding-left:20px;color:var(--dim);font-size:15px;display:grid;gap:4px}
+.err{color:var(--red);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <span class="meta">Not From Here · <b>Premium</b></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en">EN</button><button data-l="es">ES</button><button data-l="de">DE</button><button data-l="pt">PT</button><button data-l="it">IT</button>
+    </div>
+  </div>
+  <div class="brand"><img src="/nfh-icon-small.jpg" alt=""><h1 data-i18n="title"></h1></div>
+
+  <section id="s-start" class="grid" style="display:grid;gap:16px">
+    <p data-i18n="intro"></p>
+    <button class="btn" id="get" data-i18n="get"></button>
+    <p class="err" id="err" hidden></p>
+  </section>
+
+  <section id="s-code" hidden style="display:grid;gap:16px">
+    <p data-i18n="yours"></p>
+    <div class="code"><output id="code"></output><button id="copy" data-i18n="copy"></button></div>
+    <a class="btn" id="redeem" target="_blank" rel="noopener" data-i18n="redeem"></a>
+    <ol><li data-i18n="s1"></li><li data-i18n="s2"></li><li data-i18n="s3"></li></ol>
+    <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.notfromhere" target="_blank" rel="noopener" data-i18n="store"></a>
+  </section>
+</main>
+<script>
+const T={
+en:{title:'Free <span class="w">Premium</span>',intro:'Tap the button to get a free Premium code for Not From Here on Google Play. One code per person.',get:'Get my Premium code',yours:'Here is your code. Keep it safe — it can only be used once.',copy:'Copy',copied:'Copied',redeem:'Redeem on Google Play',s1:'Tap “Redeem on Google Play” (or Play Store › Profile › Payments › Redeem code).',s2:'Paste the code and confirm.',s3:'Open Not From Here — Premium is unlocked.',store:'Get Not From Here',empty:'All codes have been claimed. Follow us on Discord for the next drop!',limit:'Too many codes from this network today. Try again tomorrow.',fail:'Something went wrong. Please try again.'},
+es:{title:'<span class="w">Premium</span> gratis',intro:'Pulsa el botón para conseguir un código Premium gratis de Not From Here en Google Play. Un código por persona.',get:'Quiero mi código Premium',yours:'Aquí tienes tu código. Guárdalo: solo se puede usar una vez.',copy:'Copiar',copied:'Copiado',redeem:'Canjear en Google Play',s1:'Pulsa «Canjear en Google Play» (o Play Store › Perfil › Pagos › Canjear código).',s2:'Pega el código y confirma.',s3:'Abre Not From Here: Premium estará desbloqueado.',store:'Descargar Not From Here',empty:'Ya se han repartido todos los códigos. ¡Síguenos en Discord para la próxima tanda!',limit:'Demasiados códigos desde esta red hoy. Vuelve a intentarlo mañana.',fail:'Algo ha fallado. Inténtalo de nuevo.'},
+de:{title:'<span class="w">Premium</span> gratis',intro:'Tippe auf den Button und hol dir einen kostenlosen Premium-Code für Not From Here bei Google Play. Ein Code pro Person.',get:'Meinen Premium-Code holen',yours:'Hier ist dein Code. Gut aufbewahren – er funktioniert nur einmal.',copy:'Kopieren',copied:'Kopiert',redeem:'Bei Google Play einlösen',s1:'Tippe auf „Bei Google Play einlösen“ (oder Play Store › Profil › Zahlungen › Code einlösen).',s2:'Code einfügen und bestätigen.',s3:'Not From Here öffnen – Premium ist freigeschaltet.',store:'Not From Here holen',empty:'Alle Codes sind vergeben. Folge uns auf Discord für die nächste Runde!',limit:'Heute zu viele Codes aus diesem Netzwerk. Versuch es morgen erneut.',fail:'Etwas ist schiefgelaufen. Bitte erneut versuchen.'},
+pt:{title:'<span class="w">Premium</span> grátis',intro:'Toque no botão para receber um código Premium grátis de Not From Here no Google Play. Um código por pessoa.',get:'Quero meu código Premium',yours:'Aqui está seu código. Guarde-o: só pode ser usado uma vez.',copy:'Copiar',copied:'Copiado',redeem:'Resgatar no Google Play',s1:'Toque em “Resgatar no Google Play” (ou Play Store › Perfil › Pagamentos › Resgatar código).',s2:'Cole o código e confirme.',s3:'Abra Not From Here: o Premium estará desbloqueado.',store:'Baixar Not From Here',empty:'Todos os códigos já foram distribuídos. Siga-nos no Discord para a próxima leva!',limit:'Muitos códigos desta rede hoje. Tente novamente amanhã.',fail:'Algo deu errado. Tente novamente.'},
+it:{title:'<span class="w">Premium</span> gratis',intro:'Tocca il pulsante per ottenere un codice Premium gratuito di Not From Here su Google Play. Un codice a persona.',get:'Voglio il mio codice Premium',yours:'Ecco il tuo codice. Conservalo: si può usare una sola volta.',copy:'Copia',copied:'Copiato',redeem:'Riscatta su Google Play',s1:'Tocca “Riscatta su Google Play” (o Play Store › Profilo › Pagamenti › Riscatta codice).',s2:'Incolla il codice e conferma.',s3:'Apri Not From Here: il Premium è sbloccato.',store:'Scarica Not From Here',empty:'Tutti i codici sono stati distribuiti. Seguici su Discord per il prossimo giro!',limit:'Troppi codici da questa rete oggi. Riprova domani.',fail:'Qualcosa è andato storto. Riprova.'}
+};
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let L=new URLSearchParams(location.search).get('lang')||store.get('rps-lang')||(navigator.language||'en').slice(0,2);
+if(!T[L])L='en';
+let errKey=null;
+function setLang(l){L=l;store.set('rps-lang',l);document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=T[l][e.dataset.i18n]);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(errKey)$('err').textContent=T[l][errKey];}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+function show(code){$('code').textContent=code;$('redeem').href='https://play.google.com/redeem?code='+encodeURIComponent(code);
+  $('s-start').hidden=true;$('s-code').hidden=false;}
+function claimId(){let c=store.get('nfh-promo-claim');if(!c){c=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));store.set('nfh-promo-claim',c)}return c}
+$('get').onclick=async()=>{const b=$('get');b.disabled=true;$('err').hidden=true;errKey=null;
+  try{const r=await fetch('/api/promo/claim',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({claim:claimId()})});
+    const d=await r.json().catch(()=>({}));
+    if(d.code){store.set('nfh-promo-code',d.code);show(d.code);return}
+    errKey=d.error==='empty'?'empty':d.error==='limit'?'limit':'fail';
+  }catch{errKey='fail'}
+  $('err').textContent=T[L][errKey];$('err').hidden=false;b.disabled=false;};
+$('copy').onclick=async()=>{const c=$('code').textContent;
+  try{await navigator.clipboard.writeText(c)}catch{const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+  $('copy').textContent=T[L].copied;setTimeout(()=>$('copy').textContent=T[L].copy,1600);};
+setLang(L);
+const saved=store.get('nfh-promo-code');if(saved)show(saved);
+</script>
+</body>
+</html>

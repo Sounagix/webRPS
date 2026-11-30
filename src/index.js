@@ -228,6 +228,97 @@ a{color:#46e0d6}</style></head><body><div class="wrap">
   return new Response(html, { headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
 }
 
+// ---------- Códigos promocionales de Premium (página oculta /notfromhere/premium-qrnammos67/) ----------
+const PROMO_SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS promo_codes (code TEXT PRIMARY KEY, added TEXT NOT NULL, claimed_at TEXT, claim_id TEXT, claim_ip TEXT)",
+  "CREATE INDEX IF NOT EXISTS promo_free ON promo_codes(claimed_at)",
+];
+async function promoInit(env) {
+  for (const sql of PROMO_SCHEMA) await env.REPORTS.prepare(sql).run();
+}
+async function sha(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function adminKeyOk(env, key) {
+  const k = await env.REPORTS.prepare("SELECT v FROM config WHERE k = 'stats_key'").first("v");
+  return !!k && key === k;
+}
+
+async function handlePromoClaim(request, env) {
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  const origin = request.headers.get("origin");
+  if (origin && !ALLOWED_ORIGINS.includes(origin)) return json({ error: "origin" }, 403);
+  if (!env.REPORTS) return json({ error: "config" }, 500);
+  let d;
+  try { d = await request.json(); } catch { return json({ error: "bad_request" }, 400); }
+  const claimId = String(d.claim ?? "");
+  if (!/^[a-zA-Z0-9-]{16,64}$/.test(claimId)) return json({ error: "bad_request" }, 400);
+  await promoInit(env);
+
+  // Mismo navegador: devuelve el código que ya tenía.
+  const mine = await env.REPORTS.prepare("SELECT code FROM promo_codes WHERE claim_id = ?").bind(claimId).first("code");
+  if (mine) return json({ code: mine, again: true });
+
+  // Freno anti-abuso: como mucho 3 códigos por IP al día.
+  const ip = await sha((request.headers.get("cf-connecting-ip") || "") + "|nfh-promo");
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const byIp = await env.REPORTS.prepare("SELECT COUNT(*) n FROM promo_codes WHERE claim_ip = ? AND claimed_at >= ?").bind(ip, since).first("n");
+  if (byIp >= 3) return json({ error: "limit" }, 429);
+
+  const row = await env.REPORTS.prepare(
+    "UPDATE promo_codes SET claimed_at = ?, claim_id = ?, claim_ip = ? WHERE code = (SELECT code FROM promo_codes WHERE claimed_at IS NULL ORDER BY added, code LIMIT 1) AND claimed_at IS NULL RETURNING code"
+  ).bind(new Date().toISOString(), claimId, ip).first();
+  if (!row) return json({ error: "empty" }, 410);
+  return json({ code: row.code });
+}
+
+async function handlePromoAdmin(request, env, url) {
+  const headers = { "X-Robots-Tag": "noindex, nofollow, noarchive", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+  if (!env.REPORTS) return new Response("Not found", { status: 404, headers });
+  const key = url.searchParams.get("key") || "";
+  if (!(await adminKeyOk(env, key))) return new Response("Not found", { status: 404, headers });
+  await promoInit(env);
+  let msg = "";
+  if (request.method === "POST") {
+    const form = await request.formData();
+    if (form.get("action") === "add") {
+      const codes = [...new Set(String(form.get("codes") || "").split(/[\s,;]+/).map((c) => c.trim()).filter((c) => /^[A-Za-z0-9-]{4,64}$/.test(c)))];
+      const now = new Date().toISOString();
+      let added = 0;
+      for (let i = 0; i < codes.length; i += 50) {
+        const batch = codes.slice(i, i + 50).map((c) => env.REPORTS.prepare("INSERT OR IGNORE INTO promo_codes (code, added) VALUES (?, ?)").bind(c, now));
+        const res = await env.REPORTS.batch(batch);
+        added += res.reduce((a, r) => a + (r.meta?.changes || 0), 0);
+      }
+      msg = added + " código(s) añadido(s)" + (codes.length - added ? " · " + (codes.length - added) + " ya estaban" : "") + ".";
+    } else if (form.get("action") === "remove_free") {
+      const r = await env.REPORTS.prepare("DELETE FROM promo_codes WHERE claimed_at IS NULL").run();
+      msg = (r.meta?.changes || 0) + " código(s) sin repartir eliminado(s).";
+    }
+  }
+  const tot = await env.REPORTS.prepare("SELECT COUNT(*) n, SUM(CASE WHEN claimed_at IS NULL THEN 1 ELSE 0 END) free FROM promo_codes").first();
+  const claimed = (await env.REPORTS.prepare("SELECT code, claimed_at FROM promo_codes WHERE claimed_at IS NOT NULL ORDER BY claimed_at DESC LIMIT 500").all()).results;
+  const free = (await env.REPORTS.prepare("SELECT code FROM promo_codes WHERE claimed_at IS NULL ORDER BY added, code LIMIT 500").all()).results;
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Códigos Premium · Admin</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#0a0f10;color:#e3ecea;font:15px/1.5 system-ui,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:18px}h1{margin:0;font-size:26px}h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi,.box{border:1px solid #233536;background:#111a1b;padding:14px 16px}.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums}.kpi span{color:#8aa3a0;font-size:13px}
+textarea{width:100%;min-height:160px;background:#0a0f10;color:#e3ecea;border:1px solid #233536;padding:10px;font:14px ui-monospace,monospace;box-sizing:border-box}
+button{font:600 15px system-ui;padding:10px 18px;border:0;background:#f2c14e;color:#1a1200;cursor:pointer}button.ghost{background:transparent;color:#ff8a80;border:1px solid #ff8a80}
+.msg{color:#46e0d6;font-weight:600}.list{font:13px ui-monospace,monospace;color:#8aa3a0;max-height:260px;overflow:auto;white-space:pre}
+form{display:grid;gap:10px;justify-items:start}@media(max-width:520px){.kpis{grid-template-columns:1fr}}</style></head><body><div class="wrap">
+<h1>Códigos Premium · Not From Here</h1>
+${msg ? '<p class="msg">' + esc(msg) + "</p>" : ""}
+<div class="kpis"><div class="kpi"><b>${tot?.n || 0}</b><span>códigos en total</span></div><div class="kpi"><b>${(tot?.n || 0) - (tot?.free || 0)}</b><span>entregados</span></div><div class="kpi"><b>${tot?.free || 0}</b><span>quedan</span></div></div>
+<section class="box"><h2>Añadir códigos</h2><form method="post"><input type="hidden" name="action" value="add"><textarea name="codes" placeholder="Pega los códigos: uno por línea, o separados por comas o espacios"></textarea><button type="submit">Añadir códigos</button></form></section>
+<section class="box"><h2>Entregados (${claimed.length})</h2><div class="list">${claimed.map((r) => esc(String(r.claimed_at).slice(0, 16).replace("T", " ") + "  " + r.code)).join("\n") || "–"}</div></section>
+<section class="box"><h2>Sin repartir (${free.length})</h2><div class="list">${free.map((r) => esc(r.code)).join("\n") || "–"}</div>
+<form method="post" onsubmit="return confirm('¿Eliminar todos los códigos sin repartir?')"><input type="hidden" name="action" value="remove_free"><button class="ghost" type="submit">Eliminar los no repartidos</button></form></section>
+</div></body></html>`;
+  return new Response(html, { headers: { ...headers, "content-type": "text/html; charset=utf-8" } });
+}
+
 // Páginas legales: responden 200 con y sin barra final, sin redirecciones (Google Play las revisa con un bot).
 // "/privacy" cubre el enlace relativo "../privacy/" cuando delete-account se abre sin barra final.
 const LEGAL_PAGES = {
@@ -245,8 +336,10 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/tester") return handleTester(request, env);
     if (url.pathname === "/api/report") return handleReport(request, env);
+    if (url.pathname === "/api/promo/claim") return handlePromoClaim(request, env);
+    if (url.pathname === "/notfromhere/premium-qrnammos67/admin") return handlePromoAdmin(request, env, url);
     if (url.pathname === "/notfromhere/report-dziytekbyb/stats") return handleStats(request, env, url);
-    if (url.pathname.startsWith("/notfromhere/report-")) {
+    if (url.pathname.startsWith("/notfromhere/report-") || url.pathname.startsWith("/notfromhere/premium-")) {
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
