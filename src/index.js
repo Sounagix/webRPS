@@ -254,6 +254,8 @@ async function handlePromoClaim(request, env) {
   try { d = await request.json(); } catch { return json({ error: "bad_request" }, 400); }
   const claimId = String(d.claim ?? "");
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(claimId)) return json({ error: "bad_request" }, 400);
+  // Los códigos caducan el 31/12/2026 (hora de España).
+  if (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) return json({ error: "expired" }, 410);
   await promoInit(env);
 
   // Mismo navegador: devuelve el código que ya tenía.
