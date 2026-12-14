@@ -124,7 +124,7 @@ section{padding-block:100px}
 .game.feat.rev{grid-template-columns:1fr 1.05fr}
 .game.feat.rev .art{order:-1}
 .game.mm{background:radial-gradient(700px 420px at 20% 50%,rgba(168,80,255,.28),transparent 65%),linear-gradient(180deg,#1d1240,#120b2c)}
-.mm-logo{font-family:"Fredoka",var(--display),sans-serif;font-weight:700;letter-spacing:.01em;color:#FFD23F;text-shadow:0 4px 0 #E8890C,0 10px 30px rgba(255,170,40,.35);line-height:1}
+.mm-logo{font-family:"Fredoka",var(--display),sans-serif;font-weight:700;letter-spacing:.01em;line-height:1}.mm-logo .a{color:#FFD23F;text-shadow:0 4px 0 #C9820A}.mm-logo .b{color:#FF5FA8;text-shadow:0 4px 0 #B02E6E}
 .mm-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(190,90,255,.35),transparent 62%)}
 .mm-scene img{width:min(96%,520px);height:auto;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 70%);animation:mmfloat 6s ease-in-out infinite;transition:transform .6s ease}
 .game.mm:hover .mm-scene img{transform:scale(1.04) rotate(-2deg)}
@@ -415,7 +415,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       <article class="game feat rev mm">
         <div class="game-body">
           <div class="game-top"><span class="kind" data-i18n="mzKind">Mobile · 3D match puzzle</span><span class="status live" data-i18n="mzStatus">In beta</span></div>
-          <div class="app-row"><img class="app-icon" src="/mashimashi/icon.webp" alt="" width="56" height="56"><h3 class="mm-logo">Mashi Mashi</h3></div>
+          <div class="app-row"><img class="app-icon" src="/mashimashi/icon.webp" alt="" width="56" height="56"><h3 class="mm-logo"><span class="a">Mashi</span> <span class="b">Mashi</span></h3></div>
           <p data-i18n="mzDesc">A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.</p>
           <ul class="specs facts-list">
             <li data-i18n="mzS1">100 levels</li>
@@ -425,8 +425,8 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
             <li data-i18n="mzS5">Free to play</li>
           </ul>
           <div class="tester">
-            <a class="btn primary mm-btn" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><span data-i18n="mzPlay">Join the beta on Google Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn" href="https://discord.gg/3c8QXdY3s" target="_blank" rel="noopener"><span data-i18n="ctaDiscord">Join the Discord</span></a>
+            <a class="btn primary mm-btn" href="/mashimashi/"><span data-i18n="nfhMore">Discover the game</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><span data-i18n="mzPlay">Join the beta on Google Play</span></a>
             <small data-i18n="mzNote">Android beta. Tell us what you think on Discord.</small>
           </div>
         </div>
