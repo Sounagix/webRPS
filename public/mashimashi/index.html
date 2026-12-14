@@ -63,6 +63,8 @@
 .promo b{display:block;font-size:1rem}.promo small{display:block;color:var(--muted);font-size:.88rem;margin:0}
 .promo .go{margin-left:auto;flex:none;font-weight:600;color:#F2C14E;white-space:nowrap}
 @media(max-width:520px){.promo{grid-template-columns:auto 1fr;align-items:start}.promo .go{grid-column:2;margin-left:0}}
+.gp-badge{display:inline-flex;align-items:center;line-height:0;margin:-10px -2px -10px -10px;transition:transform .2s,filter .2s}.gp-badge:hover{transform:translateY(-2px);filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}.gp-badge img{height:80px;width:auto}
+.tm-note{display:block;margin-top:6px;font-size:.72rem;opacity:.6}
 </style>
 <title>Mashi Mashi · Random Player Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,7 +403,7 @@ body{background:#120b2c}
       <p class="gp-lead" data-i18n="mmLead">Chain matching objects before time runs out!</p>
       <p class="gp-pitch" data-i18n="mmPitch">Touch an object, keep your finger down and drag to its twins. Link them all and… MASHI MASHI! They pop in a burst of sparkles.</p>
       <div class="btns">
-        <a class="btn primary mm-btn" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><span data-i18n="mzPlay">Join the beta on Google Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
         <a class="btn" href="https://discord.gg/3c8QXdY3s" target="_blank" rel="noopener"><span data-i18n="ctaDiscord">Join the Discord</span></a>
       </div>
     </div>
@@ -480,7 +482,7 @@ body{background:#120b2c}
         <span class="eyebrow" data-i18n="mzStatus">In beta</span>
         <h2 data-i18n="mmBetaTitle">Play the beta.</h2>
         <p data-i18n="mmBetaText">Mashi Mashi is in beta on Google Play for Android, free to play. How long can your chain get?</p>
-        <a class="btn primary mm-btn" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><span data-i18n="mzPlay">Join the beta on Google Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
         <div class="gp-join"><span data-i18n="mzNote">Android beta. Tell us what you think on Discord.</span></div>
       </div>
       <div class="links">
@@ -496,7 +498,7 @@ body{background:#120b2c}
 <footer>
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-badge"><img src="/mascot.png" alt="" width="32" height="28"></span><span>RANDOM PLAYER<small>STUDIO</small></span></a>
-    <span>© 2026 Random Player Studio · Rotterdam, NL · <a href="/mashimashi/privacy/" data-i18n="mmPrivacyLink">Mashi Mashi privacy policy</a></span>
+    <span>© 2026 Random Player Studio · Rotterdam, NL · <a href="/mashimashi/privacy/" data-i18n="mmPrivacyLink">Mashi Mashi privacy policy</a><small class="tm-note">Google Play and the Google Play logo are trademarks of Google LLC.</small></span>
   </div>
 </footer>
 <script>

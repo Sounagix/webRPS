@@ -63,6 +63,8 @@
 .promo b{display:block;font-size:1rem}.promo small{display:block;color:var(--muted);font-size:.88rem;margin:0}
 .promo .go{margin-left:auto;flex:none;font-weight:600;color:#F2C14E;white-space:nowrap}
 @media(max-width:520px){.promo{grid-template-columns:auto 1fr;align-items:start}.promo .go{grid-column:2;margin-left:0}}
+.gp-badge{display:inline-flex;align-items:center;line-height:0;margin:-10px -2px -10px -10px;transition:transform .2s,filter .2s}.gp-badge:hover{transform:translateY(-2px);filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}.gp-badge img{height:80px;width:auto}
+.tm-note{display:block;margin-top:6px;font-size:.72rem;opacity:.6}
 </style>
 <title>Not From Here · Random Player Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,7 +372,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     <p class="gp-lead" data-i18n="gpLead">A survivor-like shooter for Android where you play the invader.</p>
     <p class="gp-pitch" data-i18n="nfhDesc">You're the UFO in the declassified footage. Hold to move and fire, release to charge your super while you drift out of control. Every super is a bet — and 18 countries, then the UN, are sending their war machines after you.</p>
     <div class="btns">
-      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.notfromhere" target="_blank" rel="noopener"><span data-i18n="playBeta">Get it on Google Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.notfromhere" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
       <a class="btn" href="https://discord.gg/3c8QXdY3s" target="_blank" rel="noopener"><span data-i18n="ctaDiscord">Join the Discord</span></a>
     </div>
 <a class="promo" href="/notfromhere/premium-qrnammos67/"><span class="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span><b data-i18n="promoT">Free Premium codes</b><small data-i18n="promoD">We're giving away Premium for Not From Here. One code per player, valid until 31 December.</small></span><span class="go" data-i18n="promoA">Get yours →</span></a>
@@ -450,7 +452,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
         <span class="eyebrow" data-i18n="gpBetaLabel">Out now</span>
         <h2 data-i18n="gpBetaTitle">Play it now.</h2>
         <p data-i18n="gpBetaText">Not From Here is out now on Google Play for Android, free to play.</p>
-        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.notfromhere" target="_blank" rel="noopener"><span data-i18n="playBeta">Get it on Google Play</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.notfromhere" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
         <div class="gp-join"><span data-i18n="gpJoinNote">Not on Android? Follow the launch on Discord.</span></div>
       </div>
       <div class="links">
@@ -469,7 +471,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
 <footer>
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-badge"><img src="/mascot.png" alt="" width="32" height="28"></span><span>RANDOM PLAYER<small>STUDIO</small></span></a>
-    <span>© 2026 Random Player Studio · Rotterdam, NL · <a href="https://randomplayerstudio.com/notfromhere/privacy/" data-i18n="privacyLink">Not From Here privacy policy</a> · <a href="https://randomplayerstudio.com/notfromhere/delete-account/">Delete account / Borrar cuenta</a></span>
+    <span>© 2026 Random Player Studio · Rotterdam, NL · <a href="https://randomplayerstudio.com/notfromhere/privacy/" data-i18n="privacyLink">Not From Here privacy policy</a> · <a href="https://randomplayerstudio.com/notfromhere/delete-account/">Delete account / Borrar cuenta</a><small class="tm-note">Google Play and the Google Play logo are trademarks of Google LLC.</small></span>
   </div>
 </footer>
 
