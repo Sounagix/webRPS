@@ -96,12 +96,12 @@ nav ul a:hover{color:var(--ink)}
 @keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-54%)}}
 
 .player-chip{position:absolute;right:max(0px,2%);bottom:6%;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:16px;background:rgba(12,25,55,.85);border:1px solid var(--line-strong);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.die{width:44px;height:44px;border-radius:11px;background:linear-gradient(160deg,#2CC0FF,#0088CC);border:none;cursor:pointer;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 14px -4px rgba(0,168,240,.8);transition:transform .2s}
-.die:hover{transform:rotate(-8deg) scale(1.05)}
-.die span{border-radius:50%;background:#FFFFFF;opacity:0;transform:scale(.3);transition:opacity .12s,transform .12s}
-.die span.on{opacity:1;transform:scale(1)}
-.die.rolling{animation:roll .55s cubic-bezier(.3,.7,.4,1)}
-@keyframes roll{0%{transform:rotate(0)}40%{transform:rotate(220deg) scale(.85)}100%{transform:rotate(360deg)}}
+.player-chip.now{text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}.player-chip.now:hover{transform:translateY(-3px);border-color:var(--brand)}
+.now-icon{width:44px;height:44px;border-radius:11px;object-fit:cover;transition:opacity .3s,transform .3s}
+.now.swap .now-icon,.now.swap #now-name{opacity:0;transform:translateY(6px)}
+#now-name{transition:opacity .3s,transform .3s}
+.now-label{text-transform:uppercase}
+.now-dots{display:grid;gap:4px;margin-left:4px}.now-dots i{width:5px;height:5px;border-radius:50%;background:var(--line-strong)}.now-dots i.on{background:var(--brand)}
 .chip-text{line-height:1.25;min-width:0}
 .chip-text b{display:block;font-family:var(--display);font-stretch:118%;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .chip-text span{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted);display:block;max-width:22ch}
@@ -302,9 +302,9 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .portal .ring,.portal img,.radar .sweep,.bubble,.die.rolling{animation:none}
+  .portal .ring,.portal img,.radar .sweep,.bubble{animation:none}
   .bubble{opacity:.7}
-  .btn,.game,.fan .card,.die{transition:none}
+  .btn,.game,.fan .card{transition:none}
 }
 </style>
 </head>
@@ -337,8 +337,8 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
   <div class="wrap">
     <div class="hero-text">
       <span class="eyebrow" data-i18n="heroLabel">Independent game studio · Rotterdam</span>
-      <h1><span data-i18n="heroTitleA">Every game is a</span> <em data-i18n="heroTitleB">new roll.</em></h1>
-      <p class="lead" data-i18n="heroText">We make mobile games and board games. Short sessions, odd ideas and always a little bit of luck.</p>
+      <h1><span data-i18n="heroTitleA">Small games.</span> <em data-i18n="heroTitleB">Big play.</em></h1>
+      <p class="lead" data-i18n="heroText">We make mobile games and board games: short sessions, odd ideas and worlds you want to come back to.</p>
       <div class="btns">
         <a class="btn primary" href="#games"><span data-i18n="ctaGames">Explore our games</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn" href="https://discord.gg/3c8QXdY3s" target="_blank" rel="noopener"><span data-i18n="ctaDiscord">Join the Discord</span></a>
@@ -351,14 +351,13 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
         <div class="disc"></div>
         <img src="mascot.png" data-i18n-alt="mascotAlt" alt="Random Player Studio mascot: an astronaut with headphones playing with a controller in an armchair" width="496" height="436">
       </div>
-      <div class="player-chip">
-        <button class="die" id="die" type="button" data-i18n-aria="dieAria" aria-label="Roll the die">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </button>
+      <a class="player-chip now" id="now" href="/mashimashi/">
+        <img class="now-icon" id="now-icon" src="/mashimashi/icon.webp" alt="" width="44" height="44">
         <div class="chip-text">
-          <b><span data-i18n="playerWord">Player</span> <span id="num">04</span></b>
-          <span id="hint" aria-live="polite">Tap the die to roll</span>
+          <span class="now-label" data-i18n="nowLabel">Now on Google Play</span>
+          <b id="now-name">Mashi Mashi</b>
         </div>
+        <span class="now-dots" aria-hidden="true"><i class="on"></i><i></i></span>
       </div>
     </div>
   </div>
@@ -501,7 +500,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     <div class="studio-grid">
       <div>
         <span class="eyebrow" data-i18n="aboutLabel">The studio</span>
-        <h2 data-i18n="aboutTitle">One designer, lots of dice.</h2>
+        <h2 data-i18n="aboutTitle">One designer, many worlds.</h2>
       </div>
       <div class="studio-copy">
         <p data-i18n="aboutP1">Random Player Studio is an independent studio based in Rotterdam, born from a love of testing ideas fast.</p>
@@ -509,7 +508,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       </div>
     </div>
     <div class="pillars">
-      <div class="pillar"><i>01</i><h3 data-i18n="p1t">Prototype fast</h3><p data-i18n="p1d">Ideas get playable in days, not months. If it isn't fun, we roll again.</p></div>
+      <div class="pillar"><i>01</i><h3 data-i18n="p1t">Prototype fast</h3><p data-i18n="p1d">Ideas get playable in days, not months. If it isn't fun, back to the drawing board.</p></div>
       <div class="pillar"><i>02</i><h3 data-i18n="p2t">Design in the open</h3><p data-i18n="p2d">Players test early builds on Discord and shape what the games become.</p></div>
       <div class="pillar"><i>03</i><h3 data-i18n="p3t">Screens and tables</h3><p data-i18n="p3d">Mobile games for the commute, card games for game night.</p></div>
     </div>
@@ -547,9 +546,9 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
 <script>
 (function(){
   var T={
-    en:{mmPrivacyLink:"Mashi Mashi privacy policy",mzKind:"Mobile · 3D match puzzle",mzStatus:"Out now",mzDesc:"A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.",mzS1:"250 levels",mzS2:"One finger · chain matches",mzS3:"Online ranking per level",mzS4:"10 languages",mzS5:"Free to play",mzPlay:"Join the beta on Google Play",mzNote:"Out now on Android. Tell us what you think on Discord.",mzAlt:"Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail",promoT:"Free Premium codes",promoD:"We're giving away Premium for Not From Here. One code per player, valid until 31 December.",promoA:"Get yours →",gpShot3:"China's Tianlong, a mechanical serpent",gpShot2:"Chile's Mallku dives at you",gpShot1:"The Netherlands' Flying Dutchman roars fire",nfhS5:"9 languages",playBeta:"Get it on Google Play",soon:"Out now",shMore:"Discover the game",shLangLabel:"Text",shLang:"6 languages",shStatus:"Playable MVP",barFormat:"Printed cards · Online with bots",barKind:"Card game · Tabletop & digital",gpJoinNote:"Not on Android? Follow the game on Discord.",tqInstall:"Get the beta on Google Play",tqJoin:"1 · Join the test",stat1:"games in development",gamesIntro:"Two mobile games out now on Google Play, plus a board game heading to Kickstarter and two prototypes brewing on PC.",shCam:"First person",shCamLabel:"Camera",shDesc:"Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.",shTitle:"Project Shelter",shKind:"PC · Management sim",gpPrivacy:"Privacy policy",gpBetaText:"Not From Here is out now on Google Play for Android, free to play.",gpBetaTitle:"Play it now.",gpBetaLabel:"Out now",gpFairT:"No pay-to-win",gpHuntText:"It starts in Spain. Survive, and another country joins the hunt with its own war machine and its own boss. Outlast all 18 and the UN itself steps in.",gpHuntTitle:"18 countries want you down.",gpHuntLabel:"The hunt",gpH3d:"Pick your moment. Every super is a bet.",gpH3t:"Bet",gpH2d:"Let go to charge your super. While it charges, you drift out of control.",gpH2t:"Release",gpH1d:"Keep your finger down to move and fire.",gpH1t:"Hold",gpHowTitle:"One finger. Three decisions.",gpHowLabel:"How it plays",gpStat4:"minutes per run",gpStat3:"supers to bet on",gpStat2:"cards to build your run",gpStat1:"bosses, one per country and the UN",gpLead:"A survivor-like shooter for Android where you play the invader.",gpBack:"All games",nfhMore:"Discover the game",nfhS4:"No pay-to-win",nfhS3:"One finger · 5-minute runs",nfhS2:"160+ cards · 30 supers",nfhS1:"19 bosses: one per country, then the UN",brandAria:"Random Player Studio, home",navGames:"Games",navStudio:"Studio",navCommunity:"Community",
-      heroLabel:"Independent game studio · Rotterdam",heroTitleA:"Every game is a",heroTitleB:"new roll.",
-      heroText:"We make mobile games and board games. Short sessions, odd ideas and always a little bit of luck.",
+    en:{nowLabel:"Now on Google Play",mmPrivacyLink:"Mashi Mashi privacy policy",mzKind:"Mobile · 3D match puzzle",mzStatus:"Out now",mzDesc:"A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.",mzS1:"250 levels",mzS2:"One finger · chain matches",mzS3:"Online ranking per level",mzS4:"10 languages",mzS5:"Free to play",mzPlay:"Join the beta on Google Play",mzNote:"Out now on Android. Tell us what you think on Discord.",mzAlt:"Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail",promoT:"Free Premium codes",promoD:"We're giving away Premium for Not From Here. One code per player, valid until 31 December.",promoA:"Get yours →",gpShot3:"China's Tianlong, a mechanical serpent",gpShot2:"Chile's Mallku dives at you",gpShot1:"The Netherlands' Flying Dutchman roars fire",nfhS5:"9 languages",playBeta:"Get it on Google Play",soon:"Out now",shMore:"Discover the game",shLangLabel:"Text",shLang:"6 languages",shStatus:"Playable MVP",barFormat:"Printed cards · Online with bots",barKind:"Card game · Tabletop & digital",gpJoinNote:"Not on Android? Follow the game on Discord.",tqInstall:"Get the beta on Google Play",tqJoin:"1 · Join the test",stat1:"games in development",gamesIntro:"Two mobile games out now on Google Play, plus a board game heading to Kickstarter and two prototypes brewing on PC.",shCam:"First person",shCamLabel:"Camera",shDesc:"Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.",shTitle:"Project Shelter",shKind:"PC · Management sim",gpPrivacy:"Privacy policy",gpBetaText:"Not From Here is out now on Google Play for Android, free to play.",gpBetaTitle:"Play it now.",gpBetaLabel:"Out now",gpFairT:"No pay-to-win",gpHuntText:"It starts in Spain. Survive, and another country joins the hunt with its own war machine and its own boss. Outlast all 18 and the UN itself steps in.",gpHuntTitle:"18 countries want you down.",gpHuntLabel:"The hunt",gpH3d:"Pick your moment. Every super is a bet.",gpH3t:"Bet",gpH2d:"Let go to charge your super. While it charges, you drift out of control.",gpH2t:"Release",gpH1d:"Keep your finger down to move and fire.",gpH1t:"Hold",gpHowTitle:"One finger. Three decisions.",gpHowLabel:"How it plays",gpStat4:"minutes per run",gpStat3:"supers to bet on",gpStat2:"cards to build your run",gpStat1:"bosses, one per country and the UN",gpLead:"A survivor-like shooter for Android where you play the invader.",gpBack:"All games",nfhMore:"Discover the game",nfhS4:"No pay-to-win",nfhS3:"One finger · 5-minute runs",nfhS2:"160+ cards · 30 supers",nfhS1:"19 bosses: one per country, then the UN",brandAria:"Random Player Studio, home",navGames:"Games",navStudio:"Studio",navCommunity:"Community",
+      heroLabel:"Independent game studio · Rotterdam",heroTitleA:"Small games.",heroTitleB:"Big play.",
+      heroText:"We make mobile games and board games: short sessions, odd ideas and worlds you want to come back to.",
       ctaGames:"Explore our games",ctaDiscord:"Join the Discord",dieAria:"Roll the die",playerWord:"Player",hint:"Tap the die to roll",
       mascotAlt:"Random Player Studio mascot: an astronaut with headphones playing with a controller in an armchair",
       stat1:"games in development",stat2:"first launch platform",stat3:"players at the table",
@@ -563,18 +562,18 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       barFormat:"Physical · Kickstarter",
       botKind:"PC · Management",botTitle:"Project Herbalist",botDesc:"Join guild parties in the dungeons, gather ingredients, brew potions and sell them in your own shop. Working title.",
       botGenre:"Crafting · Shop",
-      aboutLabel:"The studio",aboutTitle:"One designer, lots of dice.",
+      aboutLabel:"The studio",aboutTitle:"One designer, many worlds.",
       aboutP1:"Random Player Studio is an independent studio based in Rotterdam, born from a love of testing ideas fast.",
       aboutP2:"We make simple mobile games and board games you can learn in five minutes and keep playing for years. Every game has its own channel on Discord, where we share prototypes, ask for feedback and look for testers.",
-      p1t:"Prototype fast",p1d:"Ideas get playable in days, not months. If it isn't fun, we roll again.",
+      p1t:"Prototype fast",p1d:"Ideas get playable in days, not months. If it isn't fun, back to the drawing board.",
       p2t:"Design in the open",p2d:"Players test early builds on Discord and shape what the games become.",
       p3t:"Screens and tables",p3d:"Mobile games for the commute, card games for game night.",
       commLabel:"Community",commTitle:"Play with us.",commText:"Get early builds, vote on ideas and be the first to know when Not From Here launches.",
       emailTitle:"Email",testerBtn:"Become a tester",tqTitle:"Become a tester",tqIntro:"Play the Android beta before launch. We'll add your Google Play email to the test list and send you the invite.",tqClose:"Close",tqName:"Name or nickname",tqEmail:"Google Play email",tqDevice:"Phone model",tqDevicePh:"e.g. Samsung Galaxy A54",tqCountry:"Country",tqPlays:"How often do you play on mobile?",tqDaily:"Daily",tqWeekly:"A few times a week",tqRarely:"Now and then",tqSource:"How did you find us?",tqFriend:"A friend",tqOther:"Other",tqConsent:"I agree that Random Player Studio uses my email only to invite me to the Not From Here beta.",tqSend:"Send request",tqSending:"Sending…",tqDoneT:"Request received.",tqDoneP:"We'll add your Google Play email to the test list, usually within 24 hours. Then open this link on your Android phone, signed in with that email:",tqErrFields:"Fill in your name, phone model and country.",tqErrEmail:"Enter a valid email, like you@gmail.com.",tqErrConsent:"Tick the box so we can use your email for the invite.",tqErrSend:"We couldn't send your request. Try again, or email contact@randomplayerstudio.com.",testerNote:"Free to play on Google Play for Android. Join the community on",privacyLink:"Not From Here privacy policy",nfhAlt:"Not From Here: a military base at night with a radar dish, floodlit towers and soldiers on wet tarmac, under a black eclipse",
       lines:{1:"You go first. No pressure.",2:"Player 2 has joined the game.",3:"Not first, not last. Perfect.",4:"A good number for a card game.",5:"Almost full. Don't let them see you coming.",6:"Six: a full table in Blood & Rum."}},
-    es:{mmPrivacyLink:"Política de privacidad de Mashi Mashi",mzKind:"Móvil · Puzle 3D de emparejar",mzStatus:"Ya disponible",mzDesc:"Una masa de patitos de goma, tazas, magdalenas y despertadores. Arrastra una pieza por sus gemelas y encadena pares, triples, cuádruples y más antes de que se acabe el tiempo. Vacía la masa, gana estrellas y sube en el ranking.",mzS1:"250 niveles",mzS2:"Un dedo · combos en cadena",mzS3:"Ranking online por nivel",mzS4:"10 idiomas",mzS5:"Gratis",mzPlay:"Únete a la beta en Google Play",mzNote:"Ya disponible en Android. Cuéntanos qué te parece en Discord.",mzAlt:"Mashi Mashi: una bola brillante de patitos de goma, tazas, teteras, magdalenas y regalos de colores, con dos patitos unidos por una estela",promoT:"Códigos Premium gratis",promoD:"Regalamos Premium de Not From Here. Un código por jugador, válido hasta el 31 de diciembre.",promoA:"Consigue el tuyo →",gpShot3:"Tianlong, la serpiente mecánica de China",gpShot2:"El Mallku de Chile se lanza en picado",gpShot1:"El Flying Dutchman de Países Bajos ruge fuego",nfhS5:"9 idiomas",playBeta:"Descárgalo en Google Play",soon:"Ya disponible",shMore:"Descubre el juego",shLangLabel:"Textos",shLang:"6 idiomas",shStatus:"MVP jugable",barFormat:"Cartas impresas · Online con bots",barKind:"Juego de cartas · Mesa y digital",gpJoinNote:"¿No tienes Android? Sigue el juego en Discord.",tqInstall:"Consigue la beta en Google Play",tqJoin:"1 · Unirse a la prueba",stat1:"juegos en desarrollo",gamesIntro:"Dos juegos para móvil ya disponibles en Google Play, un juego de mesa camino de Kickstarter y dos prototipos cociéndose en PC.",shCam:"Primera persona",shCamLabel:"Cámara",shDesc:"Dirige un refugio de perros y gatos en primera persona. Rescata animales, aliméntalos, lávalos y cúralos con tus manos, juega con ellos a la pelota y a la cuerda, y busca a cada uno la familia adecuada. Nombre provisional.",shTitle:"Proyecto Shelter",shKind:"PC · Simulación de gestión",gpPrivacy:"Política de privacidad",gpBetaText:"Not From Here ya está disponible en Google Play para Android, gratis.",gpBetaTitle:"Juégalo ya.",gpBetaLabel:"Ya disponible",gpFairT:"Sin pagar para ganar",gpHuntText:"Empieza en España. Si sobrevives, otro país se une a la caza con su propia máquina de guerra y su propio jefe. Si aguantas a los 18, interviene la mismísima ONU.",gpHuntTitle:"18 países te quieren derribar.",gpHuntLabel:"La caza",gpH3d:"Elige el momento. Cada súper es una apuesta.",gpH3t:"Apuesta",gpH2d:"Levanta el dedo para cargar tu súper. Mientras carga, vas a la deriva sin control.",gpH2t:"Suelta",gpH1d:"Deja el dedo pulsado para moverte y disparar.",gpH1t:"Mantén",gpHowTitle:"Un dedo. Tres decisiones.",gpHowLabel:"Cómo se juega",gpStat4:"minutos por partida",gpStat3:"súper para apostar",gpStat2:"cartas para armar tu partida",gpStat1:"jefes, uno por país y la ONU",gpLead:"Un shooter survivor-like para Android en el que el invasor eres tú.",gpBack:"Todos los juegos",nfhMore:"Descubre el juego",nfhS4:"Sin pagar para ganar",nfhS3:"Un dedo · partidas de 5 minutos",nfhS2:"Más de 160 cartas · 30 súper",nfhS1:"19 jefes: uno por país y luego la ONU",brandAria:"Random Player Studio, inicio",navGames:"Juegos",navStudio:"Estudio",navCommunity:"Comunidad",
-      heroLabel:"Estudio independiente · Rotterdam",heroTitleA:"Cada juego es una",heroTitleB:"nueva tirada.",
-      heroText:"Hacemos juegos para móvil y juegos de mesa. Partidas cortas, ideas raras y siempre un poco de azar.",
+    es:{nowLabel:"Ya en Google Play",mmPrivacyLink:"Política de privacidad de Mashi Mashi",mzKind:"Móvil · Puzle 3D de emparejar",mzStatus:"Ya disponible",mzDesc:"Una masa de patitos de goma, tazas, magdalenas y despertadores. Arrastra una pieza por sus gemelas y encadena pares, triples, cuádruples y más antes de que se acabe el tiempo. Vacía la masa, gana estrellas y sube en el ranking.",mzS1:"250 niveles",mzS2:"Un dedo · combos en cadena",mzS3:"Ranking online por nivel",mzS4:"10 idiomas",mzS5:"Gratis",mzPlay:"Únete a la beta en Google Play",mzNote:"Ya disponible en Android. Cuéntanos qué te parece en Discord.",mzAlt:"Mashi Mashi: una bola brillante de patitos de goma, tazas, teteras, magdalenas y regalos de colores, con dos patitos unidos por una estela",promoT:"Códigos Premium gratis",promoD:"Regalamos Premium de Not From Here. Un código por jugador, válido hasta el 31 de diciembre.",promoA:"Consigue el tuyo →",gpShot3:"Tianlong, la serpiente mecánica de China",gpShot2:"El Mallku de Chile se lanza en picado",gpShot1:"El Flying Dutchman de Países Bajos ruge fuego",nfhS5:"9 idiomas",playBeta:"Descárgalo en Google Play",soon:"Ya disponible",shMore:"Descubre el juego",shLangLabel:"Textos",shLang:"6 idiomas",shStatus:"MVP jugable",barFormat:"Cartas impresas · Online con bots",barKind:"Juego de cartas · Mesa y digital",gpJoinNote:"¿No tienes Android? Sigue el juego en Discord.",tqInstall:"Consigue la beta en Google Play",tqJoin:"1 · Unirse a la prueba",stat1:"juegos en desarrollo",gamesIntro:"Dos juegos para móvil ya disponibles en Google Play, un juego de mesa camino de Kickstarter y dos prototipos cociéndose en PC.",shCam:"Primera persona",shCamLabel:"Cámara",shDesc:"Dirige un refugio de perros y gatos en primera persona. Rescata animales, aliméntalos, lávalos y cúralos con tus manos, juega con ellos a la pelota y a la cuerda, y busca a cada uno la familia adecuada. Nombre provisional.",shTitle:"Proyecto Shelter",shKind:"PC · Simulación de gestión",gpPrivacy:"Política de privacidad",gpBetaText:"Not From Here ya está disponible en Google Play para Android, gratis.",gpBetaTitle:"Juégalo ya.",gpBetaLabel:"Ya disponible",gpFairT:"Sin pagar para ganar",gpHuntText:"Empieza en España. Si sobrevives, otro país se une a la caza con su propia máquina de guerra y su propio jefe. Si aguantas a los 18, interviene la mismísima ONU.",gpHuntTitle:"18 países te quieren derribar.",gpHuntLabel:"La caza",gpH3d:"Elige el momento. Cada súper es una apuesta.",gpH3t:"Apuesta",gpH2d:"Levanta el dedo para cargar tu súper. Mientras carga, vas a la deriva sin control.",gpH2t:"Suelta",gpH1d:"Deja el dedo pulsado para moverte y disparar.",gpH1t:"Mantén",gpHowTitle:"Un dedo. Tres decisiones.",gpHowLabel:"Cómo se juega",gpStat4:"minutos por partida",gpStat3:"súper para apostar",gpStat2:"cartas para armar tu partida",gpStat1:"jefes, uno por país y la ONU",gpLead:"Un shooter survivor-like para Android en el que el invasor eres tú.",gpBack:"Todos los juegos",nfhMore:"Descubre el juego",nfhS4:"Sin pagar para ganar",nfhS3:"Un dedo · partidas de 5 minutos",nfhS2:"Más de 160 cartas · 30 súper",nfhS1:"19 jefes: uno por país y luego la ONU",brandAria:"Random Player Studio, inicio",navGames:"Juegos",navStudio:"Estudio",navCommunity:"Comunidad",
+      heroLabel:"Estudio independiente · Rotterdam",heroTitleA:"Juegos pequeños.",heroTitleB:"Grandes partidas.",
+      heroText:"Hacemos juegos para móvil y juegos de mesa: partidas cortas, ideas raras y mundos a los que apetece volver.",
       ctaGames:"Descubre nuestros juegos",ctaDiscord:"Únete al Discord",dieAria:"Tirar el dado",playerWord:"Jugador",hint:"Toca el dado para tirar",
       mascotAlt:"Mascota de Random Player Studio: un astronauta con cascos jugando con un mando en un sillón",
       stat1:"juegos en desarrollo",stat2:"primera plataforma de lanzamiento",stat3:"jugadores en la mesa",
@@ -588,24 +587,23 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       barFormat:"Físico · Kickstarter",
       botKind:"PC · Gestión",botTitle:"Proyecto Herbalist",botDesc:"Acompañas a los grupos del gremio a las mazmorras, recoges ingredientes, preparas pociones y las vendes en tu propia tienda. Nombre provisional.",
       botGenre:"Crafteo · Tienda",
-      aboutLabel:"El estudio",aboutTitle:"Un diseñador, muchos dados.",
+      aboutLabel:"El estudio",aboutTitle:"Un diseñador, muchos mundos.",
       aboutP1:"Random Player Studio es un estudio independiente con base en Rotterdam, nacido de las ganas de probar ideas rápido.",
       aboutP2:"Hacemos juegos sencillos para móvil y juegos de mesa que se aprenden en cinco minutos y se juegan durante años. Cada juego tiene su propio canal en Discord, donde compartimos prototipos, pedimos opiniones y buscamos testers.",
-      p1t:"Prototipar rápido",p1d:"Las ideas se pueden jugar en días, no en meses. Si no es divertido, volvemos a tirar.",
+      p1t:"Prototipar rápido",p1d:"Las ideas se pueden jugar en días, no en meses. Si no divierte, vuelta a empezar.",
       p2t:"Diseñar en público",p2d:"Los jugadores prueban versiones tempranas en Discord y deciden en qué se convierten los juegos.",
       p3t:"Pantallas y mesas",p3d:"Juegos de móvil para el trayecto y juegos de cartas para la noche de juegos.",
       commLabel:"Comunidad",commTitle:"Juega con nosotros.",commText:"Consigue versiones tempranas, vota ideas y entérate antes que nadie de cuándo sale Not From Here.",
       emailTitle:"Correo",testerBtn:"Quiero ser tester",tqTitle:"Quiero ser tester",tqIntro:"Juega la beta de Android antes del lanzamiento. Añadiremos tu correo de Google Play a la lista de prueba y te enviaremos la invitación.",tqClose:"Cerrar",tqName:"Nombre o apodo",tqEmail:"Correo de Google Play",tqDevice:"Modelo de móvil",tqDevicePh:"p. ej. Samsung Galaxy A54",tqCountry:"País",tqPlays:"¿Cada cuánto juegas en el móvil?",tqDaily:"A diario",tqWeekly:"Varias veces por semana",tqRarely:"De vez en cuando",tqSource:"¿Cómo nos has conocido?",tqFriend:"Un amigo",tqOther:"Otro",tqConsent:"Acepto que Random Player Studio use mi correo solo para invitarme a la beta de Not From Here.",tqSend:"Enviar solicitud",tqSending:"Enviando…",tqDoneT:"Solicitud recibida.",tqDoneP:"Añadiremos tu correo de Google Play a la lista de prueba, normalmente en menos de 24 horas. Después abre este enlace en tu móvil Android, con la sesión iniciada con ese correo:",tqErrFields:"Rellena tu nombre, modelo de móvil y país.",tqErrEmail:"Escribe un correo válido, como tu@gmail.com.",tqErrConsent:"Marca la casilla para que podamos usar tu correo para la invitación.",tqErrSend:"No hemos podido enviar tu solicitud. Inténtalo de nuevo o escribe a contact@randomplayerstudio.com.",testerNote:"Gratis en Google Play para Android. Únete a la comunidad en",privacyLink:"Privacidad de Not From Here",nfhAlt:"Not From Here: una base militar de noche con una antena de radar, torres iluminadas y soldados sobre el asfalto mojado, bajo un eclipse negro",
       lines:{1:"Empiezas tú. Sin presión.",2:"Jugador 2 se ha unido a la partida.",3:"Ni primero ni último. Perfecto.",4:"Buen número para una partida de cartas.",5:"Casi lleno. Que no te vean venir.",6:"Seis: mesa completa en Blood & Rum."}}
   };
-  var lang="en",rolled=0,hint=document.getElementById('hint');
+  var lang="en";
   function setLang(l){
     if(!T[l])return; lang=l; var d=T[l];
     document.documentElement.lang=l;
     document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k];});
     document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',d[el.getAttribute('data-i18n-aria')]);});
     document.querySelectorAll('[data-i18n-alt]').forEach(function(el){el.setAttribute('alt',d[el.getAttribute('data-i18n-alt')]);});
-    hint.textContent=rolled?d.lines[rolled]:d.hint;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.setAttribute('placeholder',d[el.getAttribute('data-i18n-ph')]);});
     try{localStorage.setItem('rps-lang',l);}catch(e){}
@@ -636,15 +634,12 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     });
   }
 
-  var faces={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-  var die=document.getElementById('die'),pips=die.querySelectorAll('span'),num=document.getElementById('num');
-  function show(n){pips.forEach(function(p,i){p.classList.toggle('on',faces[n].indexOf(i)>-1)});}
-  show(4);
-  die.addEventListener('click',function(){
-    var n=1+Math.floor(Math.random()*6);
-    die.classList.remove('rolling');void die.offsetWidth;die.classList.add('rolling');
-    var t=0,iv=setInterval(function(){show(1+Math.floor(Math.random()*6));if(++t>4){clearInterval(iv);show(n);num.textContent='0'+n;rolled=n;hint.textContent=T[lang].lines[n];}},90);
-  });
+  var games=[{n:"Mashi Mashi",i:"/mashimashi/icon.webp",h:"/mashimashi/"},{n:"Not From Here",i:"/nfh-icon-small.jpg",h:"/notfromhere/"}],gi=0,
+      now=document.getElementById('now'),dots=now.querySelectorAll('.now-dots i');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){
+    gi=(gi+1)%games.length;now.classList.add('swap');
+    setTimeout(function(){var g=games[gi];document.getElementById('now-icon').src=g.i;document.getElementById('now-name').textContent=g.n;now.href=g.h;dots.forEach(function(d,j){d.classList.toggle('on',j===gi)});now.classList.remove('swap');},300);
+  },3800);
 })();
 </script>
 
