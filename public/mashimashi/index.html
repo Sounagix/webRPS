@@ -365,6 +365,7 @@ body{background:#120b2c}
 .mm-banner{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line);margin-top:8px}
 .ach{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 10px}.ach li{display:grid;justify-items:center;gap:10px;text-align:center;font-size:.92rem;color:var(--muted)}.ach img{width:80px;height:80px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transition:transform .2s}.ach li:hover img{transform:translateY(-4px) rotate(-4deg)}
 @media (max-width:900px){.feat-grid{grid-template-columns:1fr 1fr!important}}
+.mm-phone{aspect-ratio:7/15}
 @keyframes mmfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
 @media (max-width:900px){.mm-hero-in{grid-template-columns:1fr;padding-block:96px 48px}.mm-ball{order:-1;width:min(340px,80%)}.feat-grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.mm-ball img,.phone .reel img{animation:none}.phone .reel img:first-child{opacity:1}}
@@ -432,9 +433,12 @@ body{background:#120b2c}
         <h2 data-i18n="mmMediaTitle">A big ball of toys. One finger.</h2>
         <p data-i18n="mmMediaText">Ducks, cups, dice and gifts packed into one ball. Clear it piece by piece, chaining identical objects before the clock runs out. Rotate the ball to find the pieces hiding inside.</p>
       </div>
-      <div class="phone"><div class="reel" role="img" aria-label="Mashi Mashi screenshots">
-        <img src="/mashimashi/media/shot2.webp" alt="" width="540" height="960"><img src="/mashimashi/media/shot3.webp" alt="" width="540" height="960"><img src="/mashimashi/media/shot1.webp" alt="" width="540" height="960">
-      </div></div>
+      <div class="phone mm-phone">
+        <video id="gp-video" autoplay muted loop playsinline preload="metadata" poster="/mashimashi/media/gameplay-poster.jpg" width="392" height="840" aria-label="Mashi Mashi gameplay: chaining scissors, gifts and books until the level is complete">
+          <source src="/mashimashi/media/gameplay.webm" type="video/webm">
+          <source src="/mashimashi/media/gameplay.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
     <ul class="shots">
       <li><img src="/mashimashi/media/shot2.webp" alt="" width="540" height="960" loading="lazy"><span data-i18n="sh1">A chain lights up across the ball</span></li>
@@ -540,5 +544,6 @@ body{background:#120b2c}
   try{var saved=localStorage.getItem('rps-lang');if(saved&&saved!=='en')setLang(saved);}catch(e){}
 })();
 </script>
+<script>try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){var gv=document.getElementById('gp-video');if(gv){gv.removeAttribute('autoplay');gv.pause();gv.setAttribute('controls','');}}}catch(e){}</script>
 </body>
 </html>
