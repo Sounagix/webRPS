@@ -125,6 +125,7 @@ section{padding-block:100px}
 @font-face{font-family:"Fredoka";src:url(/mashimashi/fredoka-bold.ttf) format("truetype");font-weight:700;font-display:swap}
 .game.feat.rev{grid-template-columns:1fr 1.05fr}
 .game.feat.rev .art{order:-1}
+.game.feat.rev .nfh-scene::after{background:linear-gradient(270deg,var(--panel-2) 0%,rgba(16,32,74,.5) 14%,transparent 40%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 35%)}
 .game.mm{background:radial-gradient(700px 420px at 20% 50%,rgba(168,80,255,.28),transparent 65%),linear-gradient(180deg,#1d1240,#120b2c)}
 .mm-logo{font-family:"Fredoka",var(--display),sans-serif;font-weight:700;letter-spacing:.01em;line-height:1}.mm-logo .a{color:#FFD23F;text-shadow:0 4px 0 #C9820A}.mm-logo .b{color:#FF5FA8;text-shadow:0 4px 0 #B02E6E}
 .mm-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(190,90,255,.35),transparent 62%)}
@@ -358,7 +359,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
           <b id="now-name">Mashi Mashi</b>
         </div>
         <span class="now-dots" aria-hidden="true"><i class="on"></i><i></i></span>
-      </div>
+      </a>
     </div>
   </div>
 </header>
@@ -384,7 +385,30 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     </div>
 
     <div class="games">
-      <article class="game feat">
+      <article class="game feat rev mm">
+        <div class="game-body">
+          <div class="game-top"><span class="kind" data-i18n="mzKind">Mobile · 3D match puzzle</span><span class="status live" data-i18n="mzStatus">Out now</span></div>
+          <div class="app-row"><img class="app-icon" src="/mashimashi/icon.webp" alt="" width="56" height="56"><h3 class="mm-logo"><span class="a">Mashi</span> <span class="b">Mashi</span></h3></div>
+          <p data-i18n="mzDesc">A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.</p>
+          <ul class="specs facts-list">
+            <li data-i18n="mzS1">250 levels</li>
+            <li data-i18n="mzS2">One finger · chain matches</li>
+            <li data-i18n="mzS3">Online ranking per level</li>
+            <li data-i18n="mzS4">10 languages</li>
+            <li data-i18n="mzS5">Free to play</li>
+          </ul>
+          <div class="tester">
+            <a class="btn primary mm-btn" href="/mashimashi/"><span data-i18n="nfhMore">Discover the game</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
+            <small data-i18n="mzNote">Out now on Android. Tell us what you think on Discord.</small>
+          </div>
+        </div>
+        <div class="art">
+          <div class="mm-scene"><img src="/mashimashi/cluster.webp" data-i18n-alt="mzAlt" alt="Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail" width="750" height="750" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="game feat rev">
         <div class="game-body">
           <div class="game-top"><span class="kind" data-i18n="nfhKind">Mobile · Survivor-like shooter</span><span class="status live" data-i18n="soon">Out now</span></div>
           <div class="app-row"><img class="app-icon" src="nfh-icon-small.jpg" alt="" width="56" height="56"><h3 class="nfh-logo"><img src="nfh-title.png" alt="Not From Here" width="731" height="182"></h3></div>
@@ -410,29 +434,6 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
             <span class="vf tl" aria-hidden="true"></span><span class="vf tr" aria-hidden="true"></span><span class="vf bl" aria-hidden="true"></span><span class="vf br" aria-hidden="true"></span>
             <span class="rec" aria-hidden="true"><i></i>REC</span>
           </div>
-        </div>
-      </article>
-
-      <article class="game feat rev mm">
-        <div class="game-body">
-          <div class="game-top"><span class="kind" data-i18n="mzKind">Mobile · 3D match puzzle</span><span class="status live" data-i18n="mzStatus">Out now</span></div>
-          <div class="app-row"><img class="app-icon" src="/mashimashi/icon.webp" alt="" width="56" height="56"><h3 class="mm-logo"><span class="a">Mashi</span> <span class="b">Mashi</span></h3></div>
-          <p data-i18n="mzDesc">A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.</p>
-          <ul class="specs facts-list">
-            <li data-i18n="mzS1">250 levels</li>
-            <li data-i18n="mzS2">One finger · chain matches</li>
-            <li data-i18n="mzS3">Online ranking per level</li>
-            <li data-i18n="mzS4">10 languages</li>
-            <li data-i18n="mzS5">Free to play</li>
-          </ul>
-          <div class="tester">
-            <a class="btn primary mm-btn" href="/mashimashi/"><span data-i18n="nfhMore">Discover the game</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.randomplayerstudio.mashimashi" target="_blank" rel="noopener"><img src="/google-play-badge.svg" alt="Get it on Google Play" width="180" height="70"></a>
-            <small data-i18n="mzNote">Out now on Android. Tell us what you think on Discord.</small>
-          </div>
-        </div>
-        <div class="art">
-          <div class="mm-scene"><img src="/mashimashi/cluster.webp" data-i18n-alt="mzAlt" alt="Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail" width="750" height="750" loading="lazy"></div>
         </div>
       </article>
 
