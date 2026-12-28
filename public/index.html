@@ -220,6 +220,44 @@ footer .brand{color:var(--ink)}
 .facts-list li{font-weight:600}
 .tester small{font-size:.82rem;color:var(--faint);max-width:30ch;line-height:1.4}
 .tester small a{color:var(--muted)}
+/* Prototypes carousel */
+.proto-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:56px 0 18px}
+.proto-head h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 4px}
+.proto-head p{margin:0;color:var(--muted)}
+.proto-nav{display:flex;gap:10px;flex:none}
+.proto-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,transform .2s,opacity .2s}
+.proto-arrow:hover{border-color:var(--brand);transform:translateY(-2px)}.proto-arrow:disabled{opacity:.35;cursor:default;transform:none}
+.proto-arrow svg{width:20px;height:20px}
+.proto-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/2.4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;overscroll-behavior-x:contain}
+.proto-track>.game{scroll-snap-align:start;cursor:pointer;transition:transform .25s,border-color .25s}
+.proto-track>.game:hover{transform:translateY(-4px);border-color:var(--line-strong)}
+.proto-track>.game:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.proto-track .game h3{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+.proto-track .game-body{padding:26px}
+.now-label,#now-name{white-space:nowrap}
+.proto-more{align-self:flex-start;margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;font-size:.92rem;cursor:pointer;font-family:var(--body)}
+.proto-more svg{width:16px;height:16px}
+@media (max-width:900px){.proto-track{grid-auto-columns:82%}.proto-head{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){.proto-track{scroll-behavior:auto}}
+dialog.pd{width:min(760px,calc(100vw - 24px));position:relative}
+.pd-close{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(5,10,25,.7);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.pd-close svg{width:18px;height:18px}
+.pd-media{position:relative;aspect-ratio:16/8;overflow:hidden;border-bottom:1px solid var(--line);background:#0b1430}
+.pd-media video{width:100%;height:100%;object-fit:cover;display:block}
+.pd-cards{display:flex;justify-content:center;align-items:center;gap:14px;padding:22px;background:radial-gradient(circle at 50% 120%,rgba(180,40,50,.35),transparent 65%),#120a10}
+.pd-cards img{height:100%;width:auto;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.pd-cards img:nth-child(odd){transform:rotate(-4deg)}.pd-cards img:nth-child(even){transform:rotate(4deg) translateY(8px)}
+.pd-herb{display:grid;place-items:center;background:radial-gradient(circle at 50% 110%,rgba(70,220,150,.3),transparent 60%),#07201a}
+.pd-herb svg{height:80%;width:auto}
+.pd-body{padding:26px 28px 30px;display:grid;gap:14px;justify-items:start}
+.pd-body h3{margin:0;font-family:var(--display);font-size:1.8rem}
+.pd-body p{margin:0;color:var(--muted);line-height:1.65}
+.pd-facts{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pd-facts li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.9rem}
+.pd-facts b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;margin-bottom:2px}
+.pd-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.pd-shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+@media (max-width:600px){.pd-media{aspect-ratio:4/3}.pd-cards{gap:6px;padding:14px}.pd-body{padding:20px}}
 /* Tester dialog */
 dialog.tq{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid rgba(150,195,255,.28);border-radius:24px;background:linear-gradient(180deg,var(--panel-2),var(--panel));color:var(--ink);box-shadow:0 40px 100px -30px rgba(0,0,0,.9)}
 dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -381,7 +419,7 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
         <span class="eyebrow" data-i18n="gamesLabel">On the table</span>
         <h2 data-i18n="gamesTitle">Our games</h2>
       </div>
-      <p data-i18n="gamesIntro">Two mobile games out now on Google Play, plus a board game heading to Kickstarter and two prototypes brewing on PC.</p>
+      <p data-i18n="gamesIntro">Two mobile games out now on Google Play. Below, the prototypes we are cooking up.</p>
     </div>
 
     <div class="games">
@@ -437,64 +475,114 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
         </div>
       </article>
 
-      <article class="game">
-        <div class="art" aria-hidden="true">
-          <div class="fan"><div class="card"><img src="/bloodandrum/long_john_silver.webp" alt="" width="240" height="331" loading="lazy"></div><div class="card"><img src="/bloodandrum/mayara.webp" alt="" width="240" height="332" loading="lazy"></div><div class="card"><img src="/bloodandrum/grace_omalley.webp" alt="" width="240" height="333" loading="lazy"></div><div class="card"><img src="/bloodandrum/blackbeard.webp" alt="" width="240" height="332" loading="lazy"></div></div>
-        </div>
-        <div class="game-body">
-          <div class="game-top"><span class="kind" data-i18n="barKind">Card game · Tabletop & digital</span><span class="status" data-i18n="inDev">In development</span></div>
-          <h3>Blood &amp; Rum</h3>
-          <p data-i18n="barDesc">A pirate card game for 2–6 players set in the Caribbean. Pick one of ten legendary captains, from Blackbeard to Grace O&#39;Malley, fight off the Royal Navy, betray your rivals and survive the Kraken.</p>
-          <ul class="specs">
-            <li><b data-i18n="players">Players</b>2–6</li>
-            <li><b data-i18n="format">Format</b><span data-i18n="barFormat">Printed cards · Online with bots</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="art" aria-hidden="true">
-          <div class="apo">
-            <svg viewBox="0 0 150 170">
-              <circle class="bubble" cx="70" cy="60" r="5" fill="#9BF5C9"/>
-              <circle class="bubble" cx="84" cy="70" r="3.5" fill="#9BF5C9"/>
-              <circle class="bubble" cx="76" cy="66" r="4" fill="#9BF5C9"/>
-              <path d="M58 70h34v28l30 52a10 10 0 0 1-9 15H37a10 10 0 0 1-9-15l30-52z" fill="rgba(255,255,255,.08)" stroke="rgba(220,255,240,.7)" stroke-width="3"/>
-              <path d="M43 128h64l12 22a8 8 0 0 1-7 12H38a8 8 0 0 1-7-12z" fill="#3DDC97" opacity=".85"/>
-              <rect x="52" y="60" width="46" height="12" rx="4" fill="#C9A26B"/>
-            </svg>
-          </div>
-        </div>
-        <div class="game-body">
-          <div class="game-top"><span class="kind" data-i18n="botKind">PC · Management</span><span class="status" data-i18n="proto">Prototype</span></div>
-          <h3 data-i18n="botTitle">Project Herbalist</h3>
-          <p data-i18n="botDesc">Join guild parties in the dungeons, gather ingredients, brew potions and sell them in your own shop. Working title.</p>
-          <ul class="specs">
-            <li><b data-i18n="platform">Platform</b>PC</li>
-            <li><b data-i18n="genre">Genre</b><span data-i18n="botGenre">Crafting · Shop</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="game">
-        <div class="art" aria-hidden="true">
-          <div class="shelter"><img src="/shelter/card.webp" alt="" width="800" height="450" loading="lazy"></div>
-        </div>
-        <div class="game-body">
-          <div class="game-top"><span class="kind" data-i18n="shKind">PC · Management sim</span><span class="status" data-i18n="shStatus">Playable MVP</span></div>
-          <h3 data-i18n="shTitle">Project Shelter</h3>
-          <p data-i18n="shDesc">Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.</p>
-          <ul class="specs">
-            <li><b data-i18n="platform">Platform</b>PC</li>
-            <li><b data-i18n="shLangLabel">Text</b><span data-i18n="shLang">6 languages</span></li>
-            <li><b data-i18n="shCamLabel">Camera</b><span data-i18n="shCam">First person</span></li>
-          </ul>
-          <div class="tester"><a class="btn" href="/shelter/"><span data-i18n="shMore">Discover the game</span></a></div>
-        </div>
-      </article>
     </div>
+
+    <div class="proto-head">
+      <div>
+        <span class="eyebrow" data-i18n="protoLabel">In the lab</span>
+        <h3 data-i18n="protoTitle">Prototypes</h3>
+        <p data-i18n="protoIntro">Games we are building and testing. Tap one to see more.</p>
+      </div>
+      <div class="proto-nav">
+        <button type="button" class="proto-arrow" id="proto-prev" data-i18n-aria="protoPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="proto-arrow" id="proto-next" data-i18n-aria="protoNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="proto-track" id="proto-track">
+        <article class="game proto" data-proto="br">
+          <div class="art" aria-hidden="true">
+            <div class="fan"><div class="card"><img src="/bloodandrum/long_john_silver.webp" alt="" width="240" height="331" loading="lazy"></div><div class="card"><img src="/bloodandrum/mayara.webp" alt="" width="240" height="332" loading="lazy"></div><div class="card"><img src="/bloodandrum/grace_omalley.webp" alt="" width="240" height="333" loading="lazy"></div><div class="card"><img src="/bloodandrum/blackbeard.webp" alt="" width="240" height="332" loading="lazy"></div></div>
+          </div>
+          <div class="game-body">
+            <div class="game-top"><span class="kind" data-i18n="barKind">Card game · Tabletop & digital</span><span class="status" data-i18n="inDev">In development</span></div>
+            <h3>Blood &amp; Rum</h3>
+            <p data-i18n="barDesc">A pirate card game for 2–6 players set in the Caribbean. Pick one of ten legendary captains, from Blackbeard to Grace O&#39;Malley, fight off the Royal Navy, betray your rivals and survive the Kraken.</p>
+            <ul class="specs">
+              <li><b data-i18n="players">Players</b>2–6</li>
+              <li><b data-i18n="format">Format</b><span data-i18n="barFormat">Printed cards · Online with bots</span></li>
+            </ul>
+            <button class="btn proto-more" type="button" data-proto="br"><span data-i18n="protoMore">More info</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </article>
+        <article class="game proto" data-proto="herb">
+          <div class="art" aria-hidden="true">
+            <div class="apo">
+              <svg viewBox="0 0 150 170">
+                <circle class="bubble" cx="70" cy="60" r="5" fill="#9BF5C9"/>
+                <circle class="bubble" cx="84" cy="70" r="3.5" fill="#9BF5C9"/>
+                <circle class="bubble" cx="76" cy="66" r="4" fill="#9BF5C9"/>
+                <path d="M58 70h34v28l30 52a10 10 0 0 1-9 15H37a10 10 0 0 1-9-15l30-52z" fill="rgba(255,255,255,.08)" stroke="rgba(220,255,240,.7)" stroke-width="3"/>
+                <path d="M43 128h64l12 22a8 8 0 0 1-7 12H38a8 8 0 0 1-7-12z" fill="#3DDC97" opacity=".85"/>
+                <rect x="52" y="60" width="46" height="12" rx="4" fill="#C9A26B"/>
+              </svg>
+            </div>
+          </div>
+          <div class="game-body">
+            <div class="game-top"><span class="kind" data-i18n="botKind">PC · Management</span><span class="status" data-i18n="proto">Prototype</span></div>
+            <h3 data-i18n="botTitle">Project Herbalist</h3>
+            <p data-i18n="botDesc">Join guild parties in the dungeons, gather ingredients, brew potions and sell them in your own shop. Working title.</p>
+            <ul class="specs">
+              <li><b data-i18n="platform">Platform</b>PC</li>
+              <li><b data-i18n="genre">Genre</b><span data-i18n="botGenre">Crafting · Shop</span></li>
+            </ul>
+            <button class="btn proto-more" type="button" data-proto="herb"><span data-i18n="protoMore">More info</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </article>
+        <article class="game proto" data-proto="shelter">
+          <div class="art" aria-hidden="true">
+            <div class="shelter"><img src="/shelter/card.webp" alt="" width="800" height="450" loading="lazy"></div>
+          </div>
+          <div class="game-body">
+            <div class="game-top"><span class="kind" data-i18n="shKind">PC · Management sim</span><span class="status" data-i18n="shStatus">Playable MVP</span></div>
+            <h3 data-i18n="shTitle">Project Shelter</h3>
+            <p data-i18n="shDesc">Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.</p>
+            <ul class="specs">
+              <li><b data-i18n="platform">Platform</b>PC</li>
+              <li><b data-i18n="shLangLabel">Text</b><span data-i18n="shLang">6 languages</span></li>
+              <li><b data-i18n="shCamLabel">Camera</b><span data-i18n="shCam">First person</span></li>
+            </ul>
+            <button class="btn proto-more" type="button" data-proto="shelter"><span data-i18n="protoMore">More info</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </article>
+        </div>
   </div>
 </section>
+
+<template id="pd-br">
+  <div class="pd-media pd-cards"><img src="/bloodandrum/blackbeard.webp" alt="" width="240" height="332"><img src="/bloodandrum/grace_omalley.webp" alt="" width="240" height="333"><img src="/bloodandrum/long_john_silver.webp" alt="" width="240" height="331"><img src="/bloodandrum/mayara.webp" alt="" width="240" height="332"></div>
+  <div class="pd-body">
+    <div class="game-top"><span class="kind" data-i18n="barKind">Card game · Tabletop &amp; digital</span><span class="status" data-i18n="inDev">In development</span></div>
+    <h3>Blood &amp; Rum</h3>
+    <p data-i18n="brD1">A strategic pirate card game for 2–6 players set in the Caribbean. Every player is one of ten legendary captains, from Blackbeard and Bartholomew Roberts to Anne Bonny, Mary Read and Grace O'Malley, each with their own health, mana, resistance and agility.</p>
+    <p data-i18n="brD2">Turn by turn you set traps, cast spells, raid treasures like El Dorado or Moctezuma's gold, and negotiate or betray your rivals while the Royal Navy and the Crown's Inquisitor hunt you down. Win by being the last pirate standing or by holding the most treasure.</p>
+    <ul class="pd-facts"><li><b data-i18n="players">Players</b>2–6</li><li><b data-i18n="pdChars">Captains</b>10</li><li><b data-i18n="format">Format</b><span data-i18n="barFormat">Printed cards · Online with bots</span></li><li><b data-i18n="pdNext">Next step</b><span data-i18n="brNext">Kickstarter</span></li></ul>
+  </div>
+</template>
+<template id="pd-herb">
+  <div class="pd-media pd-herb"><svg viewBox="0 0 150 170" aria-hidden="true"><circle cx="70" cy="60" r="5" fill="#9BF5C9"/><circle cx="84" cy="70" r="3.5" fill="#9BF5C9"/><circle cx="76" cy="66" r="4" fill="#9BF5C9"/><path d="M58 70h34v28l30 52a10 10 0 0 1-9 15H37a10 10 0 0 1-9-15l30-52z" fill="rgba(255,255,255,.08)" stroke="rgba(220,255,240,.7)" stroke-width="3"/><path d="M43 128h64l12 22a8 8 0 0 1-7 12H38a8 8 0 0 1-7-12z" fill="#3DDC97" opacity=".85"/><rect x="52" y="60" width="46" height="12" rx="4" fill="#C9A26B"/></svg></div>
+  <div class="pd-body">
+    <div class="game-top"><span class="kind" data-i18n="botKind">PC · Management</span><span class="status" data-i18n="proto">Prototype</span></div>
+    <h3 data-i18n="botTitle">Project Herbalist</h3>
+    <p data-i18n="hbD1">You are the healer of the guild. Join adventuring parties in the dungeons, keep them alive and gather rare ingredients that only grow down there.</p>
+    <p data-i18n="hbD2">Back home, grow herbs in your own garden, brew potions and sell them in your shop. Upgrade it, hire staff and learn new recipes. At the market you haggle with sellers who may get angry or give you a bargain; the bazaar next to the guild has everything, but at a price.</p>
+    <ul class="pd-facts"><li><b data-i18n="platform">Platform</b>PC</li><li><b data-i18n="genre">Genre</b><span data-i18n="botGenre">Crafting · Shop</span></li><li><b data-i18n="pdEngine">Engine</b>Unity 3D</li><li><b data-i18n="pdStage">Stage</b><span data-i18n="proto">Prototype</span></li></ul>
+  </div>
+</template>
+<template id="pd-shelter">
+  <div class="pd-media pd-video"><video autoplay muted loop playsinline preload="metadata" poster="/shelter/gameplay-poster.jpg"><source src="/shelter/gameplay.webm" type="video/webm"><source src="/shelter/gameplay.mp4" type="video/mp4"></video></div>
+  <div class="pd-body">
+    <div class="game-top"><span class="kind" data-i18n="shKind">PC · Management sim</span><span class="status" data-i18n="shStatus">Playable MVP</span></div>
+    <h3 data-i18n="shTitle">Project Shelter</h3>
+    <p data-i18n="shDesc">Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.</p>
+    <div class="pd-shots"><img src="/shelter/shot-yard.webp" alt="" loading="lazy"><img src="/shelter/shot-fetch.webp" alt="" loading="lazy"><img src="/shelter/shot-card.webp" alt="" loading="lazy"></div>
+    <ul class="pd-facts"><li><b data-i18n="platform">Platform</b>PC</li><li><b data-i18n="shLangLabel">Text</b><span data-i18n="shLang">6 languages</span></li><li><b data-i18n="shCamLabel">Camera</b><span data-i18n="shCam">First person</span></li></ul>
+    <a class="btn primary" href="/shelter/"><span data-i18n="shMore">Discover the game</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+</template>
+<dialog class="tq pd" id="proto-dialog" aria-labelledby="pd-title">
+  <button type="button" class="pd-close" id="pd-close" data-i18n-aria="protoClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="pd-content"></div>
+</dialog>
 
 <section class="studio" id="studio">
   <div class="wrap">
@@ -547,14 +635,14 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
 <script>
 (function(){
   var T={
-    en:{nowLabel:"Now on Google Play",mmPrivacyLink:"Mashi Mashi privacy policy",mzKind:"Mobile · 3D match puzzle",mzStatus:"Out now",mzDesc:"A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.",mzS1:"250 levels",mzS2:"One finger · chain matches",mzS3:"Online ranking per level",mzS4:"10 languages",mzS5:"Free to play",mzPlay:"Join the beta on Google Play",mzNote:"Out now on Android. Tell us what you think on Discord.",mzAlt:"Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail",promoT:"Free Premium codes",promoD:"We're giving away Premium for Not From Here. One code per player, valid until 31 December.",promoA:"Get yours →",gpShot3:"China's Tianlong, a mechanical serpent",gpShot2:"Chile's Mallku dives at you",gpShot1:"The Netherlands' Flying Dutchman roars fire",nfhS5:"9 languages",playBeta:"Get it on Google Play",soon:"Out now",shMore:"Discover the game",shLangLabel:"Text",shLang:"6 languages",shStatus:"Playable MVP",barFormat:"Printed cards · Online with bots",barKind:"Card game · Tabletop & digital",gpJoinNote:"Not on Android? Follow the game on Discord.",tqInstall:"Get the beta on Google Play",tqJoin:"1 · Join the test",stat1:"games in development",gamesIntro:"Two mobile games out now on Google Play, plus a board game heading to Kickstarter and two prototypes brewing on PC.",shCam:"First person",shCamLabel:"Camera",shDesc:"Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.",shTitle:"Project Shelter",shKind:"PC · Management sim",gpPrivacy:"Privacy policy",gpBetaText:"Not From Here is out now on Google Play for Android, free to play.",gpBetaTitle:"Play it now.",gpBetaLabel:"Out now",gpFairT:"No pay-to-win",gpHuntText:"It starts in Spain. Survive, and another country joins the hunt with its own war machine and its own boss. Outlast all 18 and the UN itself steps in.",gpHuntTitle:"18 countries want you down.",gpHuntLabel:"The hunt",gpH3d:"Pick your moment. Every super is a bet.",gpH3t:"Bet",gpH2d:"Let go to charge your super. While it charges, you drift out of control.",gpH2t:"Release",gpH1d:"Keep your finger down to move and fire.",gpH1t:"Hold",gpHowTitle:"One finger. Three decisions.",gpHowLabel:"How it plays",gpStat4:"minutes per run",gpStat3:"supers to bet on",gpStat2:"cards to build your run",gpStat1:"bosses, one per country and the UN",gpLead:"A survivor-like shooter for Android where you play the invader.",gpBack:"All games",nfhMore:"Discover the game",nfhS4:"No pay-to-win",nfhS3:"One finger · 5-minute runs",nfhS2:"160+ cards · 30 supers",nfhS1:"19 bosses: one per country, then the UN",brandAria:"Random Player Studio, home",navGames:"Games",navStudio:"Studio",navCommunity:"Community",
+    en:{protoLabel:"In the lab",protoTitle:"Prototypes",protoIntro:"Games we are building and testing. Tap one to see more.",protoMore:"More info",protoPrev:"Previous",protoNext:"Next",protoClose:"Close",pdChars:"Captains",pdNext:"Next step",brNext:"Kickstarter",pdEngine:"Engine",pdStage:"Stage",brD1:"A strategic pirate card game for 2–6 players set in the Caribbean. Every player is one of ten legendary captains, from Blackbeard and Bartholomew Roberts to Anne Bonny, Mary Read and Grace O'Malley, each with their own health, mana, resistance and agility.",brD2:"Turn by turn you set traps, cast spells, raid treasures like El Dorado or Moctezuma's gold, and negotiate or betray your rivals while the Royal Navy and the Crown's Inquisitor hunt you down. Win by being the last pirate standing or by holding the most treasure.",hbD1:"You are the healer of the guild. Join adventuring parties in the dungeons, keep them alive and gather rare ingredients that only grow down there.",hbD2:"Back home, grow herbs in your own garden, brew potions and sell them in your shop. Upgrade it, hire staff and learn new recipes. At the market you haggle with sellers who may get angry or give you a bargain; the bazaar next to the guild has everything, but at a price.",nowLabel:"Now on Google Play",mmPrivacyLink:"Mashi Mashi privacy policy",mzKind:"Mobile · 3D match puzzle",mzStatus:"Out now",mzDesc:"A mass of rubber ducks, mugs, cupcakes and alarm clocks. Drag a piece through its twins and chain pairs into triples, quads and beyond before the timer runs out. Clear the mass, earn your stars and climb the ranking.",mzS1:"250 levels",mzS2:"One finger · chain matches",mzS3:"Online ranking per level",mzS4:"10 languages",mzS5:"Free to play",mzPlay:"Join the beta on Google Play",mzNote:"Out now on Android. Tell us what you think on Discord.",mzAlt:"Mashi Mashi: a glowing ball of colourful rubber ducks, mugs, teapots, cupcakes and gifts, with two ducks linked by a sparkling trail",promoT:"Free Premium codes",promoD:"We're giving away Premium for Not From Here. One code per player, valid until 31 December.",promoA:"Get yours →",gpShot3:"China's Tianlong, a mechanical serpent",gpShot2:"Chile's Mallku dives at you",gpShot1:"The Netherlands' Flying Dutchman roars fire",nfhS5:"9 languages",playBeta:"Get it on Google Play",soon:"Out now",shMore:"Discover the game",shLangLabel:"Text",shLang:"6 languages",shStatus:"Playable MVP",barFormat:"Printed cards · Online with bots",barKind:"Card game · Tabletop & digital",gpJoinNote:"Not on Android? Follow the game on Discord.",tqInstall:"Get the beta on Google Play",tqJoin:"1 · Join the test",stat1:"games in development",gamesIntro:"Two mobile games out now on Google Play. Below, the prototypes we are cooking up.",shCam:"First person",shCamLabel:"Camera",shDesc:"Run a dog and cat shelter in first person. Rescue animals, feed, wash and heal them by hand, play fetch and tug-of-war, then find each one the right family. Working title.",shTitle:"Project Shelter",shKind:"PC · Management sim",gpPrivacy:"Privacy policy",gpBetaText:"Not From Here is out now on Google Play for Android, free to play.",gpBetaTitle:"Play it now.",gpBetaLabel:"Out now",gpFairT:"No pay-to-win",gpHuntText:"It starts in Spain. Survive, and another country joins the hunt with its own war machine and its own boss. Outlast all 18 and the UN itself steps in.",gpHuntTitle:"18 countries want you down.",gpHuntLabel:"The hunt",gpH3d:"Pick your moment. Every super is a bet.",gpH3t:"Bet",gpH2d:"Let go to charge your super. While it charges, you drift out of control.",gpH2t:"Release",gpH1d:"Keep your finger down to move and fire.",gpH1t:"Hold",gpHowTitle:"One finger. Three decisions.",gpHowLabel:"How it plays",gpStat4:"minutes per run",gpStat3:"supers to bet on",gpStat2:"cards to build your run",gpStat1:"bosses, one per country and the UN",gpLead:"A survivor-like shooter for Android where you play the invader.",gpBack:"All games",nfhMore:"Discover the game",nfhS4:"No pay-to-win",nfhS3:"One finger · 5-minute runs",nfhS2:"160+ cards · 30 supers",nfhS1:"19 bosses: one per country, then the UN",brandAria:"Random Player Studio, home",navGames:"Games",navStudio:"Studio",navCommunity:"Community",
       heroLabel:"Independent game studio · Rotterdam",heroTitleA:"Small games.",heroTitleB:"Big play.",
       heroText:"We make mobile games and board games: short sessions, odd ideas and worlds you want to come back to.",
       ctaGames:"Explore our games",ctaDiscord:"Join the Discord",dieAria:"Roll the die",playerWord:"Player",hint:"Tap the die to roll",
       mascotAlt:"Random Player Studio mascot: an astronaut with headphones playing with a controller in an armchair",
       stat1:"games in development",stat2:"first launch platform",stat3:"players at the table",
       gamesLabel:"On the table",gamesTitle:"Our games",
-      gamesIntro:"Two mobile games out now on Google Play, plus a board game heading to Kickstarter and two prototypes brewing on PC.",
+      gamesIntro:"Two mobile games out now on Google Play. Below, the prototypes we are cooking up.",
       soon:"Out now",inDev:"In development",proto:"Prototype",
       nfhKind:"Mobile · Survivor-like shooter",nfhDesc:"You're the UFO in the declassified footage. Hold to move and fire, release to charge your super while you drift out of control. Every super is a bet — and 18 countries, then the UN, are sending their war machines after you.",
       platform:"Platform",controls:"Controls",players:"Players",format:"Format",engine:"Engine",genre:"Genre",
@@ -572,14 +660,14 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       commLabel:"Community",commTitle:"Play with us.",commText:"Get early builds, vote on ideas and be the first to know when Not From Here launches.",
       emailTitle:"Email",testerBtn:"Become a tester",tqTitle:"Become a tester",tqIntro:"Play the Android beta before launch. We'll add your Google Play email to the test list and send you the invite.",tqClose:"Close",tqName:"Name or nickname",tqEmail:"Google Play email",tqDevice:"Phone model",tqDevicePh:"e.g. Samsung Galaxy A54",tqCountry:"Country",tqPlays:"How often do you play on mobile?",tqDaily:"Daily",tqWeekly:"A few times a week",tqRarely:"Now and then",tqSource:"How did you find us?",tqFriend:"A friend",tqOther:"Other",tqConsent:"I agree that Random Player Studio uses my email only to invite me to the Not From Here beta.",tqSend:"Send request",tqSending:"Sending…",tqDoneT:"Request received.",tqDoneP:"We'll add your Google Play email to the test list, usually within 24 hours. Then open this link on your Android phone, signed in with that email:",tqErrFields:"Fill in your name, phone model and country.",tqErrEmail:"Enter a valid email, like you@gmail.com.",tqErrConsent:"Tick the box so we can use your email for the invite.",tqErrSend:"We couldn't send your request. Try again, or email contact@randomplayerstudio.com.",testerNote:"Free to play on Google Play for Android. Join the community on",privacyLink:"Not From Here privacy policy",nfhAlt:"Not From Here: a military base at night with a radar dish, floodlit towers and soldiers on wet tarmac, under a black eclipse",
       lines:{1:"You go first. No pressure.",2:"Player 2 has joined the game.",3:"Not first, not last. Perfect.",4:"A good number for a card game.",5:"Almost full. Don't let them see you coming.",6:"Six: a full table in Blood & Rum."}},
-    es:{nowLabel:"Ya en Google Play",mmPrivacyLink:"Política de privacidad de Mashi Mashi",mzKind:"Móvil · Puzle 3D de emparejar",mzStatus:"Ya disponible",mzDesc:"Una masa de patitos de goma, tazas, magdalenas y despertadores. Arrastra una pieza por sus gemelas y encadena pares, triples, cuádruples y más antes de que se acabe el tiempo. Vacía la masa, gana estrellas y sube en el ranking.",mzS1:"250 niveles",mzS2:"Un dedo · combos en cadena",mzS3:"Ranking online por nivel",mzS4:"10 idiomas",mzS5:"Gratis",mzPlay:"Únete a la beta en Google Play",mzNote:"Ya disponible en Android. Cuéntanos qué te parece en Discord.",mzAlt:"Mashi Mashi: una bola brillante de patitos de goma, tazas, teteras, magdalenas y regalos de colores, con dos patitos unidos por una estela",promoT:"Códigos Premium gratis",promoD:"Regalamos Premium de Not From Here. Un código por jugador, válido hasta el 31 de diciembre.",promoA:"Consigue el tuyo →",gpShot3:"Tianlong, la serpiente mecánica de China",gpShot2:"El Mallku de Chile se lanza en picado",gpShot1:"El Flying Dutchman de Países Bajos ruge fuego",nfhS5:"9 idiomas",playBeta:"Descárgalo en Google Play",soon:"Ya disponible",shMore:"Descubre el juego",shLangLabel:"Textos",shLang:"6 idiomas",shStatus:"MVP jugable",barFormat:"Cartas impresas · Online con bots",barKind:"Juego de cartas · Mesa y digital",gpJoinNote:"¿No tienes Android? Sigue el juego en Discord.",tqInstall:"Consigue la beta en Google Play",tqJoin:"1 · Unirse a la prueba",stat1:"juegos en desarrollo",gamesIntro:"Dos juegos para móvil ya disponibles en Google Play, un juego de mesa camino de Kickstarter y dos prototipos cociéndose en PC.",shCam:"Primera persona",shCamLabel:"Cámara",shDesc:"Dirige un refugio de perros y gatos en primera persona. Rescata animales, aliméntalos, lávalos y cúralos con tus manos, juega con ellos a la pelota y a la cuerda, y busca a cada uno la familia adecuada. Nombre provisional.",shTitle:"Proyecto Shelter",shKind:"PC · Simulación de gestión",gpPrivacy:"Política de privacidad",gpBetaText:"Not From Here ya está disponible en Google Play para Android, gratis.",gpBetaTitle:"Juégalo ya.",gpBetaLabel:"Ya disponible",gpFairT:"Sin pagar para ganar",gpHuntText:"Empieza en España. Si sobrevives, otro país se une a la caza con su propia máquina de guerra y su propio jefe. Si aguantas a los 18, interviene la mismísima ONU.",gpHuntTitle:"18 países te quieren derribar.",gpHuntLabel:"La caza",gpH3d:"Elige el momento. Cada súper es una apuesta.",gpH3t:"Apuesta",gpH2d:"Levanta el dedo para cargar tu súper. Mientras carga, vas a la deriva sin control.",gpH2t:"Suelta",gpH1d:"Deja el dedo pulsado para moverte y disparar.",gpH1t:"Mantén",gpHowTitle:"Un dedo. Tres decisiones.",gpHowLabel:"Cómo se juega",gpStat4:"minutos por partida",gpStat3:"súper para apostar",gpStat2:"cartas para armar tu partida",gpStat1:"jefes, uno por país y la ONU",gpLead:"Un shooter survivor-like para Android en el que el invasor eres tú.",gpBack:"Todos los juegos",nfhMore:"Descubre el juego",nfhS4:"Sin pagar para ganar",nfhS3:"Un dedo · partidas de 5 minutos",nfhS2:"Más de 160 cartas · 30 súper",nfhS1:"19 jefes: uno por país y luego la ONU",brandAria:"Random Player Studio, inicio",navGames:"Juegos",navStudio:"Estudio",navCommunity:"Comunidad",
+    es:{protoLabel:"En el laboratorio",protoTitle:"Prototipos",protoIntro:"Juegos que estamos creando y probando. Pulsa uno para ver más.",protoMore:"Más info",protoPrev:"Anterior",protoNext:"Siguiente",protoClose:"Cerrar",pdChars:"Capitanes",pdNext:"Próximo paso",brNext:"Kickstarter",pdEngine:"Motor",pdStage:"Fase",brD1:"Un juego de cartas de estrategia pirata para 2–6 jugadores ambientado en el Caribe. Cada jugador es uno de diez capitanes legendarios, de Barbanegra y Bartholomew Roberts a Anne Bonny, Mary Read y Grace O'Malley, cada uno con su vida, maná, resistencia y agilidad.",brD2:"Turno a turno pones trampas, lanzas hechizos, saqueas tesoros como El Dorado o el oro de Moctezuma y negocias o traicionas a tus rivales mientras la Armada Real y el Inquisidor de la Corona te persiguen. Gana el último pirata en pie o quien tenga más tesoros.",hbD1:"Eres el sanador del gremio. Acompaña a los grupos de aventureros a las mazmorras, mantenlos con vida y recoge ingredientes raros que solo crecen allí abajo.",hbD2:"En casa, cultiva hierbas en tu huerto, elabora pociones y véndelas en tu tienda. Mejórala, contrata empleados y aprende recetas nuevas. En el mercado regateas con vendedores que pueden enfadarse o venderte barato; el bazar junto al gremio tiene de todo, pero más caro.",nowLabel:"Ya en Google Play",mmPrivacyLink:"Política de privacidad de Mashi Mashi",mzKind:"Móvil · Puzle 3D de emparejar",mzStatus:"Ya disponible",mzDesc:"Una masa de patitos de goma, tazas, magdalenas y despertadores. Arrastra una pieza por sus gemelas y encadena pares, triples, cuádruples y más antes de que se acabe el tiempo. Vacía la masa, gana estrellas y sube en el ranking.",mzS1:"250 niveles",mzS2:"Un dedo · combos en cadena",mzS3:"Ranking online por nivel",mzS4:"10 idiomas",mzS5:"Gratis",mzPlay:"Únete a la beta en Google Play",mzNote:"Ya disponible en Android. Cuéntanos qué te parece en Discord.",mzAlt:"Mashi Mashi: una bola brillante de patitos de goma, tazas, teteras, magdalenas y regalos de colores, con dos patitos unidos por una estela",promoT:"Códigos Premium gratis",promoD:"Regalamos Premium de Not From Here. Un código por jugador, válido hasta el 31 de diciembre.",promoA:"Consigue el tuyo →",gpShot3:"Tianlong, la serpiente mecánica de China",gpShot2:"El Mallku de Chile se lanza en picado",gpShot1:"El Flying Dutchman de Países Bajos ruge fuego",nfhS5:"9 idiomas",playBeta:"Descárgalo en Google Play",soon:"Ya disponible",shMore:"Descubre el juego",shLangLabel:"Textos",shLang:"6 idiomas",shStatus:"MVP jugable",barFormat:"Cartas impresas · Online con bots",barKind:"Juego de cartas · Mesa y digital",gpJoinNote:"¿No tienes Android? Sigue el juego en Discord.",tqInstall:"Consigue la beta en Google Play",tqJoin:"1 · Unirse a la prueba",stat1:"juegos en desarrollo",gamesIntro:"Dos juegos para móvil ya disponibles en Google Play. Debajo, los prototipos que estamos cocinando.",shCam:"Primera persona",shCamLabel:"Cámara",shDesc:"Dirige un refugio de perros y gatos en primera persona. Rescata animales, aliméntalos, lávalos y cúralos con tus manos, juega con ellos a la pelota y a la cuerda, y busca a cada uno la familia adecuada. Nombre provisional.",shTitle:"Proyecto Shelter",shKind:"PC · Simulación de gestión",gpPrivacy:"Política de privacidad",gpBetaText:"Not From Here ya está disponible en Google Play para Android, gratis.",gpBetaTitle:"Juégalo ya.",gpBetaLabel:"Ya disponible",gpFairT:"Sin pagar para ganar",gpHuntText:"Empieza en España. Si sobrevives, otro país se une a la caza con su propia máquina de guerra y su propio jefe. Si aguantas a los 18, interviene la mismísima ONU.",gpHuntTitle:"18 países te quieren derribar.",gpHuntLabel:"La caza",gpH3d:"Elige el momento. Cada súper es una apuesta.",gpH3t:"Apuesta",gpH2d:"Levanta el dedo para cargar tu súper. Mientras carga, vas a la deriva sin control.",gpH2t:"Suelta",gpH1d:"Deja el dedo pulsado para moverte y disparar.",gpH1t:"Mantén",gpHowTitle:"Un dedo. Tres decisiones.",gpHowLabel:"Cómo se juega",gpStat4:"minutos por partida",gpStat3:"súper para apostar",gpStat2:"cartas para armar tu partida",gpStat1:"jefes, uno por país y la ONU",gpLead:"Un shooter survivor-like para Android en el que el invasor eres tú.",gpBack:"Todos los juegos",nfhMore:"Descubre el juego",nfhS4:"Sin pagar para ganar",nfhS3:"Un dedo · partidas de 5 minutos",nfhS2:"Más de 160 cartas · 30 súper",nfhS1:"19 jefes: uno por país y luego la ONU",brandAria:"Random Player Studio, inicio",navGames:"Juegos",navStudio:"Estudio",navCommunity:"Comunidad",
       heroLabel:"Estudio independiente · Rotterdam",heroTitleA:"Juegos pequeños.",heroTitleB:"Grandes partidas.",
       heroText:"Hacemos juegos para móvil y juegos de mesa: partidas cortas, ideas raras y mundos a los que apetece volver.",
       ctaGames:"Descubre nuestros juegos",ctaDiscord:"Únete al Discord",dieAria:"Tirar el dado",playerWord:"Jugador",hint:"Toca el dado para tirar",
       mascotAlt:"Mascota de Random Player Studio: un astronauta con cascos jugando con un mando en un sillón",
       stat1:"juegos en desarrollo",stat2:"primera plataforma de lanzamiento",stat3:"jugadores en la mesa",
       gamesLabel:"En la mesa",gamesTitle:"Nuestros juegos",
-      gamesIntro:"Dos juegos para móvil ya disponibles en Google Play, un juego de mesa camino de Kickstarter y dos prototipos cociéndose en PC.",
+      gamesIntro:"Dos juegos para móvil ya disponibles en Google Play. Debajo, los prototipos que estamos cocinando.",
       soon:"Ya disponible",inDev:"En desarrollo",proto:"Prototipo",
       nfhKind:"Móvil · Shooter survivor-like",nfhDesc:"Eres el ovni de las grabaciones desclasificadas. Mantén pulsado para moverte y disparar; suelta para cargar tu súper mientras vas a la deriva sin control. Cada súper es una apuesta, y 18 países, y después la ONU, envían sus máquinas de guerra a por ti.",
       platform:"Plataforma",controls:"Control",players:"Jugadores",format:"Formato",engine:"Motor",genre:"Género",
@@ -611,6 +699,33 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
   }
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
   try{var saved=localStorage.getItem('rps-lang');if(saved&&saved!=='en')setLang(saved);}catch(e){}
+
+  // Prototypes carousel + detail dialog
+  (function(){
+    var track=document.getElementById('proto-track'),prev=document.getElementById('proto-prev'),next=document.getElementById('proto-next'),
+        pd=document.getElementById('proto-dialog'),pc=document.getElementById('pd-content');
+    if(!track)return;
+    function step(){var c=track.querySelector('.game');return c?c.getBoundingClientRect().width+22:300;}
+    function upd(){prev.disabled=track.scrollLeft<4;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;}
+    prev.addEventListener('click',function(){track.scrollBy({left:-step()});});
+    next.addEventListener('click',function(){track.scrollBy({left:step()});});
+    track.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+    function open(id){
+      var t=document.getElementById('pd-'+id);if(!t||!pd)return;
+      pc.innerHTML='';pc.appendChild(t.content.cloneNode(true));setLang(lang);
+      if(typeof pd.showModal==='function')pd.showModal();else pd.setAttribute('open','');
+      var v=pc.querySelector('video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}
+    }
+    function close(){var v=pc.querySelector('video');if(v)v.pause();if(pd.open)pd.close();}
+    track.querySelectorAll('.game.proto').forEach(function(card){
+      card.setAttribute('tabindex','0');card.setAttribute('role','button');
+      card.addEventListener('click',function(){open(card.dataset.proto);});
+      card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card.dataset.proto);}});
+    });
+    document.getElementById('pd-close').addEventListener('click',close);
+    pd.addEventListener('click',function(e){if(e.target===pd)close();});
+    pd.addEventListener('close',function(){var v=pc.querySelector('video');if(v)v.pause();});
+  })();
 
   // Tester questionnaire
   var dlg=document.getElementById('tester-dialog'),tb=document.getElementById('tester-btn'),form=document.getElementById('tq-form'),
