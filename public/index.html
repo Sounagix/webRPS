@@ -228,21 +228,18 @@ footer .brand{color:var(--ink)}
 .proto-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,transform .2s,opacity .2s}
 .proto-arrow:hover{border-color:var(--brand);transform:translateY(-2px)}.proto-arrow:disabled{opacity:.35;cursor:default;transform:none}
 .proto-arrow svg{width:20px;height:20px}
-.proto-track{--pw:min(440px,38vw);display:grid;grid-auto-flow:column;grid-auto-columns:var(--pw);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:26px calc((100% - var(--pw))/2) 30px;scroll-padding-inline:calc((100% - var(--pw))/2);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.proto-track{--pw:min(400px,34vw);display:grid;grid-auto-flow:column;grid-auto-columns:var(--pw);gap:22px;overflow-x:auto;padding:30px 0 34px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .proto-track::-webkit-scrollbar{display:none}
-.proto-track>.game{scroll-snap-align:center;cursor:pointer;transform:scale(.9);opacity:.55;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,border-color .3s,box-shadow .55s}
-.proto-track>.game.is-center{transform:scale(1.04);opacity:1;border-color:var(--line-strong);box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(120,190,255,.12)}
-.proto-track>.game:hover{opacity:.9}.proto-track>.game.is-center:hover{opacity:1}
-.proto-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
-.proto-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:var(--line-strong);cursor:pointer;transition:width .3s,background .3s}
-.proto-dots button.on{width:26px;background:var(--brand)}
+.proto-track>.game{cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,border-color .3s,box-shadow .45s}
+.proto-track:hover>.game{opacity:.55;transform:scale(.96)}
+.proto-track>.game:hover,.proto-track>.game:focus-visible{opacity:1;transform:scale(1.08);z-index:2;border-color:var(--line-strong);box-shadow:0 30px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(120,190,255,.14)}
 .proto-track>.game:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 .proto-track .game h3{font-size:clamp(1.4rem,2.4vw,1.8rem)}
 .proto-track .game-body{padding:26px}
 .now-label,#now-name{white-space:nowrap}
 .proto-more{align-self:flex-start;margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;font-size:.92rem;cursor:pointer;font-family:var(--body)}
 .proto-more svg{width:16px;height:16px}
-@media (max-width:900px){.proto-track{--pw:76vw;gap:14px}.proto-head{margin-top:40px}}
+@media (max-width:900px){.proto-track{--pw:74vw;gap:14px}.proto-head{margin-top:40px}}
 @media (prefers-reduced-motion:reduce){.proto-track{scroll-behavior:auto}.proto-track>.game{transition:none}}
 dialog.pd{width:min(760px,calc(100vw - 24px));position:relative}
 .pd-close{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(5,10,25,.7);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -601,7 +598,6 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
         <p data-i18n="aboutP2">We make simple mobile games and board games you can learn in five minutes and keep playing for years. Every game has its own channel on Discord, where we share prototypes, ask for feedback and look for testers.</p>
       </div>
     </div>
-    <div class="proto-dots" id="proto-dots" role="tablist"></div>
     <div class="pillars">
       <div class="pillar"><i>01</i><h3 data-i18n="p1t">Prototype fast</h3><p data-i18n="p1d">Ideas get playable in days, not months. If it isn't fun, back to the drawing board.</p></div>
       <div class="pillar"><i>02</i><h3 data-i18n="p2t">Design in the open</h3><p data-i18n="p2d">Players test early builds on Discord and shape what the games become.</p></div>
@@ -706,37 +702,43 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
   try{var saved=localStorage.getItem('rps-lang');if(saved&&saved!=='en')setLang(saved);}catch(e){}
 
-  // Prototypes carousel (auto-advance, centre card enlarged) + detail dialog
+  // Prototypes carousel: slow constant drift, stops on hover and the hovered card grows
   (function(){
     var track=document.getElementById('proto-track'),prev=document.getElementById('proto-prev'),next=document.getElementById('proto-next'),
-        dotsBox=document.getElementById('proto-dots'),pd=document.getElementById('proto-dialog'),pc=document.getElementById('pd-content');
+        pd=document.getElementById('proto-dialog'),pc=document.getElementById('pd-content');
     if(!track)return;
-    var cards=[].slice.call(track.querySelectorAll('.game.proto')),cur=0,timer=null,paused=false,
-        still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var dots=cards.map(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+' / '+cards.length);
-      b.addEventListener('click',function(){go(i);restart();});dotsBox.appendChild(b);return b;});
-    function go(i){
-      cur=(i+cards.length)%cards.length;var c=cards[cur];
-      track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.offsetWidth)/2});
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var originals=[].slice.call(track.querySelectorAll('.game.proto'));
+    // Duplicate the set so the strip loops without a visible jump
+    if(!still){for(var k=0;k<2;k++)originals.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.classList.add('clone');track.appendChild(d);});}
+    var cards=[].slice.call(track.querySelectorAll('.game.proto'));
+    var speed=28,hover=false,touch=0,visible=true,last=0,pos=0,nudge=0;
+    function setW(){return cards.length>originals.length?cards[originals.length].offsetLeft-cards[0].offsetLeft:0;}
+    var setWidth=0;
+    function frame(t){
+      var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+      if(!setWidth)setWidth=setW();
+      var moving=!still&&visible&&!hover&&!(pd&&pd.open)&&Date.now()>touch&&!document.hidden;
+      if(nudge){var st=nudge*Math.min(1,dt*6);pos+=st;nudge-=st;if(Math.abs(nudge)<.5){pos+=nudge;nudge=0;}}
+      else if(moving)pos+=speed*dt;
+      if(nudge||moving){
+        if(setWidth){while(pos>=setWidth)pos-=setWidth;while(pos<0)pos+=setWidth;}
+        track.scrollLeft=pos;
+      } else pos=track.scrollLeft;
+      requestAnimationFrame(frame);
     }
-    function mark(){
-      var mid=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
-      cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i;}});
-      cur=best;cards.forEach(function(c,i){c.classList.toggle('is-center',i===best);});
-      dots.forEach(function(d,i){d.classList.toggle('on',i===best);});
-    }
-    var raf=0;track.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(mark);},{passive:true});
-    window.addEventListener('resize',function(){go(cur);});
-    prev.addEventListener('click',function(){go(cur-1);restart();});
-    next.addEventListener('click',function(){go(cur+1);restart();});
-    function tick(){if(!paused&&!(pd&&pd.open)&&!document.hidden)go(cur+1);}
-    function restart(){clearInterval(timer);if(!still)timer=setInterval(tick,3800);}
-    ['mouseenter','focusin','touchstart'].forEach(function(e){track.addEventListener(e,function(){paused=true;},{passive:true});});
-    ['mouseleave','focusout'].forEach(function(e){track.addEventListener(e,function(){paused=false;});});
-    track.addEventListener('touchend',function(){setTimeout(function(){paused=false;restart();},2500);},{passive:true});
-    // start on the first card, centred, and only animate once visible
-    requestAnimationFrame(function(){track.style.scrollBehavior='auto';go(0);mark();track.style.scrollBehavior='';});
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)restart();else clearInterval(timer);});},{threshold:.3}).observe(track);}else restart();
+    track.addEventListener('mouseenter',function(){hover=true;});
+    track.addEventListener('mouseleave',function(){hover=false;});
+    track.addEventListener('focusin',function(){hover=true;});
+    track.addEventListener('focusout',function(){hover=false;});
+    track.addEventListener('touchstart',function(){touch=Date.now()+1e9;},{passive:true});
+    track.addEventListener('touchend',function(){touch=Date.now()+2500;},{passive:true});
+    window.addEventListener('resize',function(){setWidth=0;});
+    function step(){return cards[0].offsetWidth+22;}
+    prev.addEventListener('click',function(){pos=track.scrollLeft;nudge-=step();});
+    next.addEventListener('click',function(){pos=track.scrollLeft;nudge+=step();});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.1}).observe(track);
+    requestAnimationFrame(frame);
     function open(id){
       var t=document.getElementById('pd-'+id);if(!t||!pd)return;
       pc.innerHTML='';pc.appendChild(t.content.cloneNode(true));setLang(lang);
@@ -744,15 +746,15 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
       var v=pc.querySelector('video');if(v&&still){v.removeAttribute('autoplay');v.pause();v.controls=true;}
     }
     function close(){var v=pc.querySelector('video');if(v)v.pause();if(pd.open)pd.close();}
-    cards.forEach(function(card,i){
-      card.setAttribute('tabindex','0');card.setAttribute('role','button');
-      card.addEventListener('click',function(){if(i!==cur){go(i);restart();return;}open(card.dataset.proto);});
-      card.querySelector('.proto-more').addEventListener('click',function(e){e.stopPropagation();open(card.dataset.proto);});
+    cards.forEach(function(card){
+      if(!card.classList.contains('clone')){card.setAttribute('tabindex','0');card.setAttribute('role','button');}
+      card.addEventListener('click',function(){open(card.dataset.proto);});
+      var mb=card.querySelector('.proto-more');if(mb){if(card.classList.contains('clone'))mb.tabIndex=-1;mb.addEventListener('click',function(e){e.stopPropagation();open(card.dataset.proto);});}
       card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card.dataset.proto);}});
     });
     document.getElementById('pd-close').addEventListener('click',close);
     pd.addEventListener('click',function(e){if(e.target===pd)close();});
-    pd.addEventListener('close',function(){var v=pc.querySelector('video');if(v)v.pause();restart();});
+    pd.addEventListener('close',function(){var v=pc.querySelector('video');if(v)v.pause();});
   })();
 
   // Tester questionnaire
