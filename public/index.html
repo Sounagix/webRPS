@@ -716,9 +716,9 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     function setW(){return cards.length>originals.length?cards[originals.length].offsetLeft-cards[0].offsetLeft:0;}
     var setWidth=0;
     function frame(t){
-      var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+      var dt=last?Math.min(.25,(t-last)/1000):0;last=t;
       if(!setWidth)setWidth=setW();
-      var moving=!still&&visible&&!hover&&!(pd&&pd.open)&&Date.now()>touch&&!document.hidden;
+      var moving=!still&&visible&&!(hover&&(track.matches(':hover')||track.contains(document.activeElement)))&&!(pd&&pd.open)&&Date.now()>touch&&!document.hidden;
       if(nudge){var st=nudge*Math.min(1,dt*6);pos+=st;nudge-=st;if(Math.abs(nudge)<.5){pos+=nudge;nudge=0;}}
       else if(moving)pos+=speed*dt;
       if(nudge||moving){
