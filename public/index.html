@@ -230,6 +230,7 @@ footer .brand{color:var(--ink)}
 .proto-arrow svg{width:20px;height:20px}
 .proto-track{--pw:min(400px,34vw);display:grid;grid-auto-flow:column;grid-auto-columns:var(--pw);gap:22px;overflow-x:auto;padding:30px 0 34px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .proto-track::-webkit-scrollbar{display:none}
+.proto-track{cursor:grab;user-select:none;-webkit-user-select:none}.proto-track.dragging{cursor:grabbing}.proto-track.dragging>.game{cursor:grabbing;transform:none!important;opacity:1!important}.proto-track img{-webkit-user-drag:none;user-drag:none}
 .proto-track>.game{cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s,border-color .3s,box-shadow .45s}
 .proto-track:hover>.game{opacity:.55;transform:scale(.96)}
 .proto-track>.game:hover,.proto-track>.game:focus-visible{opacity:1;transform:scale(1.08);z-index:2;border-color:var(--line-strong);box-shadow:0 30px 70px -30px rgba(0,0,0,.85),0 0 0 1px rgba(120,190,255,.14)}
@@ -712,16 +713,19 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     // Duplicate the set so the strip loops without a visible jump
     if(!still){for(var k=0;k<2;k++)originals.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.classList.add('clone');track.appendChild(d);});}
     var cards=[].slice.call(track.querySelectorAll('.game.proto'));
-    var speed=28,hover=false,touch=0,visible=true,last=0,pos=0,nudge=0;
+    var speed=28,dir=1,hover=false,touch=0,visible=true,last=0,pos=0,nudge=0,drag=null,vel=0,dragged=false;
     function setW(){return cards.length>originals.length?cards[originals.length].offsetLeft-cards[0].offsetLeft:0;}
     var setWidth=0;
     function frame(t){
       var dt=last?Math.min(.25,(t-last)/1000):0;last=t;
       if(!setWidth)setWidth=setW();
-      var moving=!still&&visible&&!(hover&&(track.matches(':hover')||track.contains(document.activeElement)))&&!(pd&&pd.open)&&Date.now()>touch&&!document.hidden;
-      if(nudge){var st=nudge*Math.min(1,dt*6);pos+=st;nudge-=st;if(Math.abs(nudge)<.5){pos+=nudge;nudge=0;}}
-      else if(moving)pos+=speed*dt;
-      if(nudge||moving){
+      var moving=!still&&visible&&!drag&&!(hover&&!dragged&&(track.matches(':hover')||track.contains(document.activeElement)))&&!(pd&&pd.open)&&Date.now()>touch&&!document.hidden;
+      var coast=!drag&&Math.abs(vel)>speed;
+      if(drag){}
+      else if(nudge){var st=nudge*Math.min(1,dt*6);pos+=st;nudge-=st;if(Math.abs(nudge)<.5){pos+=nudge;nudge=0;}}
+      else if(coast){pos+=vel*dt;vel*=Math.pow(.06,dt);}
+      else if(moving)pos+=speed*dir*dt;
+      if(drag||nudge||coast||moving){
         if(setWidth){while(pos>=setWidth)pos-=setWidth;while(pos<0)pos+=setWidth;}
         track.scrollLeft=pos;
       } else pos=track.scrollLeft;
@@ -734,9 +738,28 @@ dialog.tq::backdrop{background:rgba(2,6,18,.72);backdrop-filter:blur(6px);-webki
     track.addEventListener('touchstart',function(){touch=Date.now()+1e9;},{passive:true});
     track.addEventListener('touchend',function(){touch=Date.now()+2500;},{passive:true});
     window.addEventListener('resize',function(){setWidth=0;});
+    // Press and drag with the mouse: the strip follows, then keeps drifting that way
+    track.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      drag={x:e.clientX,start:track.scrollLeft,t:performance.now(),lx:e.clientX};pos=track.scrollLeft;vel=0;dragged=false;nudge=0;
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      var dx=e.clientX-drag.x;if(!dragged&&Math.abs(dx)>6){dragged=true;track.classList.add('dragging');}
+      if(dragged){var now=performance.now(),dt=Math.max(1,now-drag.t);vel=-(e.clientX-drag.lx)/dt*1000;drag.t=now;drag.lx=e.clientX;
+        pos=drag.start-dx;if(setWidth){while(pos>=setWidth){pos-=setWidth;drag.start-=setWidth;}while(pos<0){pos+=setWidth;drag.start+=setWidth;}}track.scrollLeft=pos;}
+    });
+    window.addEventListener('pointerup',function(){
+      if(!drag)return;drag=null;track.classList.remove('dragging');
+      if(dragged){if(Math.abs(vel)>40)dir=vel>0?1:-1;if(Math.abs(vel)>2500)vel=2500*Math.sign(vel);
+        setTimeout(function(){dragged=false;},0);}
+    });
+    track.addEventListener('click',function(e){if(dragged){e.stopPropagation();e.preventDefault();}},true);
+    track.addEventListener('dragstart',function(e){e.preventDefault();});
+
     function step(){return cards[0].offsetWidth+22;}
-    prev.addEventListener('click',function(){pos=track.scrollLeft;nudge-=step();});
-    next.addEventListener('click',function(){pos=track.scrollLeft;nudge+=step();});
+    prev.addEventListener('click',function(){pos=track.scrollLeft;nudge-=step();dir=-1;});
+    next.addEventListener('click',function(){pos=track.scrollLeft;nudge+=step();dir=1;});
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.1}).observe(track);
     requestAnimationFrame(frame);
     function open(id){
